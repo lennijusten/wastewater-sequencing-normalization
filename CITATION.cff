@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the preprint below."
+type: software
+title: "Establishing wastewater metagenomics as a quantitative pathogen monitoring tool with normalization"
+authors:
+  - family-names: Justen
+    given-names: Lennart J.
+  - family-names: Zulli
+    given-names: Alessandro
+  - family-names: Kantor
+    given-names: Rose S.
+  - family-names: Linfield
+    given-names: Rebecca Y.
+  - family-names: Moskatel
+    given-names: Leon S.
+  - family-names: Cunningham-Bryant
+    given-names: Daniel
+  - family-names: Kaufman
+    given-names: Jeff
+  - family-names: Johnson
+    given-names: Marc C.
+  - family-names: McLaren
+    given-names: Michael R.
+  - family-names: Sabeti
+    given-names: Pardis
+repository-code: "https://github.com/lennijusten/wastewater-sequencing-normalization"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Establishing wastewater metagenomics as a quantitative pathogen monitoring tool with normalization"
+  authors:
+    - family-names: Justen
+      given-names: Lennart J.
+    - family-names: Zulli
+      given-names: Alessandro
+    - family-names: Kantor
+      given-names: Rose S.
+    - family-names: Linfield
+      given-names: Rebecca Y.
+    - family-names: Moskatel
+      given-names: Leon S.
+    - family-names: Cunningham-Bryant
+      given-names: Daniel
+    - family-names: Kaufman
+      given-names: Jeff
+    - family-names: Johnson
+      given-names: Marc C.
+    - family-names: McLaren
+      given-names: Michael R.
+    - family-names: Sabeti
+      given-names: Pardis
+  journal: "medRxiv"
+  year: 2026
+  month: 7
+  pages: "2026.07.14.26356442"
+  doi: "10.64898/2026.07.14.26356442"
+  url: "https://www.medrxiv.org/content/10.64898/2026.07.14.26356442"

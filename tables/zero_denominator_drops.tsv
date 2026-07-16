@@ -1,0 +1,9 @@
+normalization	n_samples	n_dropped_marker	pct_dropped	sample_ids	sites
+ra_total	1425	0	0.0		
+ra_nonrrna	1425	0	0.0		
+ra_pmmov	1425	0	0.0		
+ra_tobrfv	1425	1	0.07	S0021	Bissell Point WWTP, MO
+ra_tobamovirus	1425	0	0.0		
+ra_human	1425	0	0.0		
+ra_crassvirales	1425	5	0.35	S0408, S0511, S0632, S0638, S1382	Chicago (CHI-A), IL, Chicago (CHI-D1), IL, Chicago (CHI-D2), IL, Southern California, CA
+ra_sabc	1425	0	0.0		

@@ -1,0 +1,10 @@
+Pathogen	WW-MGS taxid(s) <> WWSCAN	WW-MGS taxid(s) <> NWSS	WW-MGS taxid(s) <> Epic Cosmos	WW-MGS taxid(s) <> NHSN HRD
+SARS-CoV-2	2697049 ↔ N gene	2697049 ↔ N gene (N, N1, or N1+N2)	2697049 ↔ ICD U07	2697049 ↔ COVID-19 admissions
+Influenza A	197911 ↔ M gene	197911 ↔ M gene (InfA1, InfA1+InfA2)	197911 ↔ Lab-confirmed Flu A	—
+Influenza B	197912 ↔ L gene	—	197912 ↔ Lab-confirmed Flu B	—
+Influenza (combined)	—	—	197911 + 197912 ↔ ICD J09–J11	197911 + 197912 ↔ Flu admissions (A+B)
+RSV	3049954 ↔ N gene	3049954 ↔ pan-RSV (A+B combined)	3049954 ↔ ICD B97.4, J12.1, J20.5, J21.0	3049954 ↔ RSV admissions
+HMPV	3048148 ↔ L gene	—	3048148 ↔ ICD B97.81, J12.3, J21.1	—
+Norovirus	122929 ↔ ORF1–2 junction	—	11983 ↔ ICD A08.11	—
+Rotavirus	28875 ↔ NSP3	—	28875 ↔ ICD A08.0	—
+Enterovirus D68	42789 ↔ VP1	—	—	—

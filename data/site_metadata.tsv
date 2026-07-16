@@ -1,0 +1,26 @@
+site_name	state	city	region	population_served	location_type	sample_type	collection_start_date	collection_end_date	n_samples	median_sampling_interval_days
+Bissell Point WWTP, MO	Missouri	Greater St. Louis	Midwest	306647	WWTP	24h composite	2025-06-03	2026-03-30	46	7
+Boise RWF, ID	Idaho	Boise	West	270900	WWTP	24h composite	2024-11-04	2026-03-30	70	7
+Boston DITP North, MA	Massachusetts	Greater Boston	Northeast	1075656	WWTP	24h composite	2024-09-11	2026-03-25	76	7
+Boston DITP South, MA	Massachusetts	Greater Boston	Northeast	1375228	WWTP	24h composite	2024-09-11	2026-03-25	76	7
+Central Oklahoma (OK-A), OK	Oklahoma	Greater Oklahoma City	South	107331	WWTP	24h composite	2025-08-18	2026-03-31	32	7
+Central Oklahoma (OK-B), OK	Oklahoma	Greater Oklahoma City	South	442168	WWTP	24h composite	2025-08-18	2026-03-31	32	7
+Chicago (CHI-A), IL	Illinois	Greater Chicago	Midwest	1263110	WWTP	24h composite	2024-09-08	2026-03-29	82	7
+Chicago (CHI-B), IL	Illinois	Greater Chicago	Midwest	1134897	WWTP	24h composite	2024-09-08	2026-03-29	76	7
+Chicago (CHI-D1), IL	Illinois	Greater Chicago	Midwest	1127737	WWTP	24h composite	2024-09-15	2026-03-29	76	7
+Chicago (CHI-D2), IL	Illinois	Greater Chicago	Midwest	1127736	WWTP	24h composite	2024-09-15	2026-03-29	76	7
+Coldwater Creek WWTP, MO	Missouri	Greater St. Louis	Midwest	149112	WWTP	24h composite	2025-06-03	2026-03-30	48	7
+Columbia WWTP, MO	Missouri	Columbia	Midwest	123180	WWTP	24h composite	2023-12-26	2026-03-31	119	7
+Kansas City Blue River WWTP, MO	Missouri	Kansas City	Midwest	490000	WWTP	24h composite	2025-08-12	2026-03-31	34	7
+Kansas City Westside WWTP, MO	Missouri	Kansas City	Midwest	61250	WWTP	24h composite	2025-10-01	2026-03-31	25	7
+Lemay WWTP, MO	Missouri	Greater St. Louis	Midwest	451367	WWTP	24h composite	2025-06-03	2026-03-30	46	7
+Miami-Dade CDWWTP, FL	Florida	Miami	South	900000	WWTP	24h composite	2026-01-12	2026-03-30	12	7
+Milan WWTF, MO	Missouri	Milan	Midwest	1819	WWTP	24h composite	2025-02-24	2026-03-09	39	7
+Missouri River WWTP, MO	Missouri	Greater St. Louis	Midwest	174537	WWTP	24h composite	2025-06-20	2026-03-30	42	7
+Monett WWTP, MO	Missouri	Monett	Midwest	9100	WWTP	24h composite	2025-06-10	2026-03-30	42	7
+Ontario, CA	California	Ontario	West	890000	WWTP	24h composite	2025-08-25	2026-03-30	41	5
+Ottumwa WPCF, IA	Iowa	Ottumwa	Midwest	25529	WWTP	24h composite	2025-02-19	2026-03-25	58	7
+Palo Alto RWQCP, CA	California	Palo Alto	West	236000	WWTP	24h composite	2025-08-25	2026-03-30	31	7
+Riverside WQCP, CA	California	Riverside	West	350000	WWTP	24h composite	2024-12-09	2026-03-31	121	4
+Sacramento, CA	California	Sacramento	West	1600000	WWTP	24h composite	2025-08-28	2026-03-26	30	7
+Southern California, CA	California		West	–	WWTP	24h composite	2025-04-16	2026-03-29	96	4

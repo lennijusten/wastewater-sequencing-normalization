@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.quarto_ipynb
+archive/
+drafts/
+manuscript/
+investigations/
+code/index.html
+code/index_files/
+data/nwss/cached/
+data/epic/
+data/epic_clinical_old.tsv
+data/epic_clinical.tsv
+
+# Local-only notes (audit notes, draft methods deltas, etc.) — kept in the
+# working tree but not shared with public collaborators.
+MANUSCRIPT_METHODS_DELTAS.md
+
+# Experimental sensitivity sweeps not used in the manuscript
+code/sensitivity_smoothing_kernel.py
+tables/sensitivity_smoothing_kernel.tsv

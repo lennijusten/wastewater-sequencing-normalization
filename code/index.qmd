@@ -1,0 +1,293 @@
+---
+title: "Normalizing WW-MGS data improves concordance with epidemiological signals"
+subtitle: "Manuscript figures and supplementary information"
+date: 2026-03-30
+toc: true
+format:
+  html:
+    fig-width: 10
+    fig-height: 8
+---
+
+```{python}
+#| echo: false
+import sys
+import warnings
+from pathlib import Path
+import matplotlib.pyplot as plt
+
+warnings.filterwarnings('ignore')
+
+sys.path.insert(0, str(Path('.').resolve()))
+
+from IPython.display import Markdown, display
+
+def show_fig(fig):
+    """Display a matplotlib figure and close it to prevent double rendering."""
+    if fig is None:
+        return
+    display(fig)
+    plt.close(fig)
+```
+
+# Main Text Figures
+
+## Dataset overview
+
+```{python}
+#| echo: false
+from print_manuscript_stats import print_dataset_overview
+print_dataset_overview()
+```
+
+### Site summary table
+
+```{python}
+#| echo: false
+from print_manuscript_stats import render_site_metadata_markdown
+render_site_metadata_markdown()
+```
+
+## Figure 1: Normalization motivation
+
+```{python}
+#| echo: false
+from plot_normalization_motivation import run as run_motivation
+show_fig(run_motivation()['normalization_motivation'])
+```
+
+## Figure 2: Normalization marker overview
+
+```{python}
+#| echo: false
+from plot_marker_overview import run as run_marker_overview
+run_marker_overview()
+from IPython.display import Image
+Image(filename="../figures/marker_overview.png")
+```
+
+## Figure 3: Baseline concordance and impact of normalization
+
+```{python}
+#| echo: false
+from plot_baseline_and_delta_r import run as run_baseline_and_delta_r
+show_fig(run_baseline_and_delta_r()['baseline_and_delta_r'])
+```
+
+### Normalization correlation statistics
+
+```{python}
+#| echo: false
+from plot_baseline_and_delta_r import generate_correlation_table
+generate_correlation_table()
+```
+
+## Figure 4: Tobamovirus normalization summary
+
+```{python}
+#| echo: false
+from plot_normalization_summary import run as run_normalization_summary
+show_fig(run_normalization_summary()['normalization_summary'])
+```
+
+## Figure 5: Per-site normalization benefit (Tobamovirus)
+
+```{python}
+#| echo: false
+from plot_site_forest import run as run_site_forest
+show_fig(run_site_forest()['site_forest'])
+```
+
+```{python}
+#| echo: false
+from print_manuscript_stats import print_tobamovirus_stats, print_cross_source_consistency
+print_tobamovirus_stats()
+print_cross_source_consistency()
+```
+
+## Per-site pathogen abundance trends
+
+```{python}
+#| echo: false
+from plot_si_pathogen_abundance import run as run_pathogen_panel
+show_fig(run_pathogen_panel()['pathogen_panel'])
+```
+
+## Per-site correlation table
+
+```{python}
+#| echo: false
+from generate_correlation_display_table import run as run_display_table
+display(Markdown(run_display_table()['markdown']))
+```
+
+# Supplementary Information
+
+## WW-PCR comparison data sources
+
+```{python}
+#| echo: false
+from table_si_pcr_sources import run as run_si_pcr_table
+run_si_pcr_table()
+```
+
+## Epic Cosmos clinical data sources
+
+```{python}
+#| echo: false
+from table_si_epic_sources import run as run_epic_table
+run_epic_table()
+```
+
+## Per-pathogen taxid matching between WW-MGS and each comparison source
+
+```{python}
+#| echo: false
+from table_si_pathogen_matching import run as run_si_pathogen_matching
+run_si_pathogen_matching()
+```
+
+## WW-PCR normalization source comparison
+
+```{python}
+#| echo: false
+from plot_si_pcr_normalization_comparison import run as run_si_s1
+result_s1 = run_si_s1()
+show_fig(result_s1['pcr_normalization_comparison'])
+```
+
+### WW-PCR normalization summary statistics
+
+```{python}
+#| echo: false
+display(Markdown(result_s1['markdown_stats']))
+```
+
+## Normalization marker fractions over time
+
+```{python}
+#| echo: false
+from plot_si_marker_panel import run as run_si_marker_panel
+show_fig(run_si_marker_panel()['marker_panel'])
+```
+
+## Within-site stability of normalization marker fractions
+
+```{python}
+#| echo: false
+from plot_si_tobamovirus_marker_timeseries import run as run_si_s5
+show_fig(run_si_s5()['tobamovirus_marker_timeseries'])
+```
+
+## Pairwise marker correlations
+
+```{python}
+#| echo: false
+from plot_si_marker_correlations import run as run_si_marker_corr
+figs_marker_corr = run_si_marker_corr()
+show_fig(figs_marker_corr['marker_correlations'])
+```
+
+## Cross-source agreement
+
+```{python}
+#| echo: false
+from plot_si_source_agreement import run as run_si_source_agreement
+show_fig(run_si_source_agreement()['source_agreement'])
+```
+
+## Taxonomic composition
+
+```{python}
+#| echo: false
+from plot_si_taxonomic_composition import run as run_si_taxonomic
+show_fig(run_si_taxonomic()['taxonomic'])
+```
+
+## Sequencing depth
+
+```{python}
+#| echo: false
+from plot_si_sequencing_depth import run as run_si_read_depth
+show_fig(run_si_read_depth()['read_depth'])
+```
+
+## Tobamovirus as a fraction of viral reads
+
+```{python}
+#| echo: false
+from plot_si_viral_composition import run as run_si_viral
+show_fig(run_si_viral()['viral'])
+```
+
+## Comparison signal abundance over time
+
+```{python}
+#| echo: false
+from plot_si_comparison_signal_abundance import run as run_si_comparison_signal_abundance
+show_fig(run_si_comparison_signal_abundance()['si_comparison_signal_abundance'])
+```
+
+## Tobamovirus genus composition
+
+```{python}
+#| echo: false
+from plot_si_tobamovirus_species import run as run_si_tobamo
+show_fig(run_si_tobamo()['tobamovirus'])
+```
+
+## Normalization marker abundance (read pairs and fractions)
+
+```{python}
+#| echo: false
+from plot_si_marker_read_counts import run as run_si_marker_read_counts
+show_fig(run_si_marker_read_counts()['marker_read_counts'])
+```
+
+## Sensitivity of A_Tobamovirus ΔR to smoothing window and non-zero-weeks filter
+
+```{python}
+#| echo: false
+from plot_si_sensitivity import run as run_si_sensitivity
+show_fig(run_si_sensitivity()['sensitivity'])
+```
+
+## Zero-denominator drop counts per normalization
+
+```{python}
+#| echo: false
+from table_si_zero_denominators import run as run_zero_denoms
+run_zero_denoms()
+```
+
+## Sensitivity of summary stats to smoothing-window width
+
+```{python}
+#| echo: false
+from table_si_sensitivity_smoothing import run as run_sens_smoothing
+run_sens_smoothing()
+```
+
+## Sensitivity of summary stats to the comparison non-zero-weeks filter
+
+```{python}
+#| echo: false
+from table_si_sensitivity_nonzero_weeks import run as run_sens_nonzero
+run_sens_nonzero()
+```
+
+## Sensitivity of summary stats to the minimum overlap-weeks threshold
+
+```{python}
+#| echo: false
+from table_si_sensitivity_overlap_weeks import run as run_sens_overlap
+run_sens_overlap()
+```
+
+## Sensitivity of Epic ΔR to suppressed-cell handling
+
+```{python}
+#| echo: false
+from plot_si_suppression_sensitivity import run as run_suppression_sensitivity
+show_fig(run_suppression_sensitivity()['suppression_sensitivity'])
+```
