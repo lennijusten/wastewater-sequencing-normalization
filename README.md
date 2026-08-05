@@ -59,4 +59,4 @@ Clinical encounter data from the Epic Cosmos research platform are subject to Ep
 ## Citation
 
 If you use this code or data, please cite the manuscript above and the CASPER
-dataset paper (Justen et al., 2026).
+dataset paper ([Justen et al., 2026](https://doi.org/10.64898/2026.03.05.26345726)).
