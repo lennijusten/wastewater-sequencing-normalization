@@ -20,3 +20,7 @@ MANUSCRIPT_METHODS_DELTAS.md
 # Experimental sensitivity sweeps not used in the manuscript
 code/sensitivity_smoothing_kernel.py
 tables/sensitivity_smoothing_kernel.tsv
+
+# Local outputs of the revision scripts
+revisions/ncomms-2026-11/figures_draft/
+revisions/ncomms-2026-11/cache_dedup/

@@ -17,6 +17,7 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).parent))
 from plot_config import *
+from smoothing import MGS_KERNEL
 from data_loaders import load_abundance
 
 init_plotting_style()
@@ -94,7 +95,8 @@ def _plot_pathogen(ax, abundance, taxid, label, highlight_entries,
 
     for site, data in gray_items:
         if len(data) >= 2:
-            sm = calculate_mmwr_smoothed_trend(data, "date", "plot_value")
+            sm = calculate_mmwr_smoothed_trend(data, "date", "plot_value",
+                                               kernel=MGS_KERNEL)
             if not sm.empty:
                 ax.plot(sm["date"], sm["smoothed_values"],
                         color="#CCCCCC", linewidth=LINE_WIDTH, alpha=0.6, zorder=1)
@@ -105,7 +107,8 @@ def _plot_pathogen(ax, abundance, taxid, label, highlight_entries,
                    color=color, s=SCATTER_SIZE_SMALL * 2.5,
                    alpha=0.4, zorder=2, edgecolors="none")
         if len(data) >= 2:
-            sm = calculate_mmwr_smoothed_trend(data, "date", "plot_value")
+            sm = calculate_mmwr_smoothed_trend(data, "date", "plot_value",
+                                               kernel=MGS_KERNEL)
             if not sm.empty:
                 ax.plot(sm["date"], sm["smoothed_values"],
                         color=color, linewidth=LINE_WIDTH * 1.5,

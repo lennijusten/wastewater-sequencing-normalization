@@ -1,0 +1,5 @@
+outcome	measure	rho	p	n_sites
+Concordance under tobamovirus genus normalization	Population served	-0.11739130434782606	0.5848655143600632	24
+Concordance under tobamovirus genus normalization	Share of state population served	-0.13217391304347825	0.5381181783911482	24
+ΔR	Population served	0.21826086956521737	0.30555439158449416	24
+ΔR	Share of state population served	0.4591304347826086	0.024015134743792042	24

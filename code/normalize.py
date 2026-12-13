@@ -68,7 +68,7 @@ NORM_FORMULAS = {
                        "p_dorei + p_vulgatus) * scale)",
 }
 
-# Output column order (matches the historical abundance.tsv layout).
+# Output column order.
 RA_COLUMNS = [
     "ra_total", "ra_nonrrna", "ra_pmmov", "ra_tobrfv", "ra_tobamovirus",
     "ra_human", "ra_crassvirales", "ra_sabc",
@@ -83,8 +83,7 @@ def _safe_divide(num: pd.Series, denom: pd.Series) -> pd.Series:
     """Return num/denom with NaN wherever denom is <= 0, NaN, or non-finite.
 
     Centralizes the division-by-zero policy so each ra_* formula below
-    can stay as a single readable line. The semantics match what was
-    previously baked into abundance.tsv:
+    can stay as a single readable line. The semantics are:
 
       * clade_counts == 0 and denom > 0  -> 0.0
       * denom == 0 or NaN or negative    -> NaN

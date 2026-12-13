@@ -2,18 +2,18 @@
 
 This module owns the time-series preprocessing shared by both the
 correlation pipeline (`compute_correlations.py`) and every plotting
-script that draws a smoothed trend. It was extracted from
-`plot_config.py` so the analytical kernel is no longer hidden inside a
-plotting module.
+script that draws a smoothed trend.
 
 Three public helpers:
 
-* ``calculate_mmwr_smoothed_trend(df, date_col, value_col, smooth_window=5)``
-    The core kernel. Aggregates a per-sample series to MMWR weeks via
-    a log1p-shifted mean (``log1p`` → mean → ``expm1``), then applies
-    a centered ``smooth_window``-week moving average. Output dates are
-    MMWR-week midpoints (Wednesday). Window defaults to 5 weeks to
-    match the paper's Methods.
+* ``calculate_mmwr_smoothed_trend(df, date_col, value_col, smooth_window=5, kernel="log1p")``
+    The core kernel. Aggregates a per-sample series to MMWR weeks, then
+    applies a centered ``smooth_window``-week moving average, both with
+    the same ``kernel``: a log1p-shifted mean (``log1p`` → mean →
+    ``expm1``, used for WW-PCR) or a plain arithmetic mean (used for
+    WW-MGS and the clinical sources). See :data:`SOURCE_KERNELS`.
+    Output dates are MMWR-week midpoints (Wednesday). Window defaults
+    to 5 weeks to match the paper's Methods.
 
 * ``smooth_value_series(df, date_col, value_col)``
     Thin wrapper that filters to non-negative, non-null values before
@@ -29,8 +29,8 @@ Three public helpers:
     ``(NaN, NaN, n_overlap)`` if the overlap is below ``min_overlap``.
 
 The pre-filter convention is ``value.notna() & (value >= 0)``:
-NaN and negative values are dropped; zeros pass through
-(``log1p(0) = 0`` keeps the aggregation finite).
+NaN and negative values are dropped; zeros pass through (both kernels
+are finite at zero; ``log1p(0) = 0``).
 """
 
 from __future__ import annotations
@@ -57,18 +57,25 @@ MIN_OVERLAP_WEEKS = 10
 # enforce the same floor without a circular import.
 MIN_NONZERO_WEEKS = 2
 
-# Source → smoothing kernel. Encounter and admission counts are
-# Poisson-distributed and use an arithmetic mean over the smoothing
-# window; WW-MGS relative abundance and WW-PCR concentration are
-# multiplicative-noise time series and use a log1p-shifted geometric
-# mean. Every consumer of source-aware smoothing should call
-# ``smooth_for_source`` rather than hard-coding the kernel string.
+# Source → smoothing kernel, used for both the within-week aggregation
+# and the moving average. Encounter and admission counts (Epic, NHSN)
+# and WW-MGS relative abundance use an arithmetic mean. WW-PCR
+# concentration uses a log1p-shifted mean, expm1(mean(log1p(x))).
+# Every consumer of source-aware smoothing should call
+# ``smooth_for_source`` (or pass ``kernel=MGS_KERNEL`` for WW-MGS
+# series) rather than hard-coding the kernel string.
 SOURCE_KERNELS = {
     "pcr":  "log1p",
-    "mgs":  "log1p",
+    "mgs":  "arithmetic",
     "epic": "arithmetic",
     "nhsn": "arithmetic",
 }
+
+# Kernel for every WW-MGS series (pathogen relative abundance under any
+# normalization, and marker fractions drawn as smoothed trends). The
+# ``kernel`` defaults below remain "log1p" (the WW-PCR kernel), so
+# WW-MGS callers must pass this explicitly.
+MGS_KERNEL = SOURCE_KERNELS["mgs"]
 
 
 # =============================================================================
@@ -97,10 +104,10 @@ def calculate_mmwr_smoothed_trend(df, date_col, value_col, smooth_window=5,
         Aggregation operator used for both within-week and 5-week
         averaging. ``"log1p"`` uses ``expm1(mean(log1p(x)))`` — a
         log1p-shifted mean that approximates a geometric mean while
-        remaining finite at zero. Appropriate for relative-abundance
-        and concentration data with multiplicative noise.
-        ``"arithmetic"`` uses a plain ``mean(x)`` and is appropriate
-        for count data (Epic, NHSN).
+        remaining finite at zero; used for WW-PCR concentration.
+        ``"arithmetic"`` uses a plain ``mean(x)``; used for WW-MGS
+        relative abundance (:data:`MGS_KERNEL`) and for clinical
+        counts (Epic, NHSN). See :data:`SOURCE_KERNELS`.
 
     Returns
     -------

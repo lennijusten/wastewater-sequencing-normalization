@@ -23,6 +23,7 @@ from plot_config import (
     init_plotting_style, iter_highlight_entries,
 )
 from data_loaders import load_kraken_summary, load_sample_metadata
+from smoothing import MGS_KERNEL
 
 init_plotting_style()
 
@@ -84,7 +85,8 @@ def _plot_lines(ax, sites, df, value_col, highlight_entries, add_labels=False):
             continue
         sdf = df[df["site_name"] == site].sort_values("date")
         if len(sdf) >= 2:
-            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", value_col)
+            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", value_col,
+                                                     kernel=MGS_KERNEL)
             sdf_disp = _display_clip(sdf, site)
             if not smoothed.empty and not sdf_disp.empty:
                 disp_min = pd.to_datetime(sdf_disp["date"].min())
@@ -107,7 +109,8 @@ def _plot_lines(ax, sites, df, value_col, highlight_entries, add_labels=False):
                    zorder=2, edgecolors="none")
         label = hl_label[site] if add_labels else None
         if len(sdf) >= 2:
-            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", value_col)
+            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", value_col,
+                                                     kernel=MGS_KERNEL)
             if not smoothed.empty and not sdf_disp.empty:
                 disp_min = pd.to_datetime(sdf_disp["date"].min())
                 sm_clip = smoothed[pd.to_datetime(smoothed["date"]) >= disp_min]

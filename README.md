@@ -1,11 +1,18 @@
-# Establishing wastewater metagenomics as a quantitative pathogen monitoring tool with normalization
+# Establishing wastewater metagenomics as a quantitative pathogen trend monitoring tool
 
-Data and code to reproduce the analyses and figures in:
+Data and code to reproduce the analyses and figures in the manuscript of that title. An earlier version is available as a preprint, which is the citable reference for now:
 
 > Justen LJ, Zulli A, Kantor RS, Linfield RY, Moskatel LS, Cunningham-Bryant D,  
 > Kaufman J, Johnson MC, McLaren MR, Sabeti P. *Establishing wastewater*  
 > *metagenomics as a quantitative pathogen monitoring tool with normalization.*  
 > medRxiv 2026.07.14.26356442; doi: [10.64898/2026.07.14.26356442](https://www.medrxiv.org/content/10.64898/2026.07.14.26356442).
+
+## Repository layout
+
+- `data/`: wastewater sequencing counts, site and sample metadata, and the public comparison data (WW-PCR and NHSN).
+- `code/`: the core pipeline (data loading, normalization, smoothing, correlations, and summary statistics) and the scripts for the figures and tables that come straight from it.
+- `tables/` and `figures/`: outputs of `code/`.
+- `revisions/ncomms-2026-11/`: analyses, tables, and figures added in the revised manuscript, including the final Figures 1 to 4. Its [README](revisions/ncomms-2026-11/README.md) maps every figure and table of the revised paper to the script and file that produce it.
 
 ## Reproducing the analysis
 
@@ -15,20 +22,6 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Render every main-text and supplementary figure with [Quarto](https://quarto.org):
-
-```bash
-cd code
-quarto render index.qmd
-```
-
-Individual figure scripts can also be run directly, e.g.:
-
-```bash
-python code/plot_marker_overview.py
-python code/plot_baseline_and_delta_r.py
-```
-
 The per-site correlation and summary-statistic tables in `tables/` are pre-computed and committed. Regenerating them requires Epic Cosmos data (see "Restricted data"):
 
 ```bash
@@ -36,17 +29,32 @@ python code/compute_correlations.py      # writes tables/normalization_correlati
 python code/compute_summary_stats.py     # writes tables/normalization_summary_stats.tsv
 ```
 
+Figure and table scripts can be run directly from the repository root, for example:
+
+```bash
+python code/plot_si_marker_panel.py
+python revisions/ncomms-2026-11/scripts/r2r_fig2_v2.py --final
+python revisions/ncomms-2026-11/scripts/r2r_fig3_v2.py --dr-text
+```
+
+`code/index.qmd` renders the figures and tables produced by `code/` in one [Quarto](https://quarto.org) document (`cd code && quarto render index.qmd`). It needs Epic Cosmos data and does not cover the scripts in `revisions/ncomms-2026-11/`.
+
 ### Restricted data
 
-Clinical encounter data from the Epic Cosmos research platform are subject to Epic Systems' data use terms and are not redistributed in this repository. While much of the analysis remains reproducible without them (e.g., correlation statistics computed against Cosmos data are included in `tables/`), the following scripts load Cosmos data at runtime and therefore cannot be run:
+Clinical encounter data from the Epic Cosmos research platform are subject to Epic Systems' data use terms and are not redistributed in this repository. Statistics computed against Cosmos data (correlations, ΔR, and their summaries) are included in `tables/` and `revisions/ncomms-2026-11/tables/`, so much of the analysis remains reproducible. The following scripts load Cosmos data at runtime and cannot be run without it:
 
-- `compute_correlations.py`
-- `plot_normalization_motivation.py`
-- `plot_normalization_summary.py` ,
-- `plot_si_pcr_normalization_comparison.py`
-- `plot_si_source_agreement.py`
-- `plot_si_comparison_signal_abundance.py`
-- Cosmos sections of `print_manuscript_stats.py`. 
+- `code/compute_correlations.py`
+- `code/plot_normalization_motivation.py`
+- `code/plot_normalization_summary.py`
+- `code/plot_si_pcr_normalization_comparison.py`
+- `code/plot_si_source_agreement.py`
+- `code/plot_si_comparison_signal_abundance.py`
+- `code/plot_si_suppression_sensitivity.py`
+- `code/sensitivity_smoothing_window.py` and `code/sensitivity_suppressed_values.py`
+- Cosmos sections of `code/print_manuscript_stats.py`
+- In `revisions/ncomms-2026-11/scripts/`: `r2r_engine.py` and everything that imports it (`r2r_analyses.py`, `r2r_dedup.py`, and `r2r_fig4_revised.py`), `r2r_fig1_v2.py`, and the `agreement`, `suppression`, `pcrnorm`, and `signals` figures of `r2r_si_legacy_figures.py`
+
+Scripts that expect Cosmos data look for it in `data/epic/`.
 
 ## Data sources
 

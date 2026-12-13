@@ -1,0 +1,1800 @@
+[
+ {
+  "id": "S2",
+  "title": "Per-site correlation between marker fraction and rRNA fraction.",
+  "body": " Spearman correlation between the rRNA fraction of each sample and the fraction of total reads assigned to PMMoV or to the tobamovirus genus, by site. The columns for sample-to-sample changes give the same correlation after differencing consecutive samples within a site (change in log marker fraction against change in rRNA fraction), which removes slow trends shared by the two series.",
+  "rows": [
+   [
+    "Site",
+    "Samples",
+    "Median rRNA fraction",
+    "PMMoV vs rRNA, Spearman R",
+    "p",
+    "PMMoV vs rRNA, sample-to-sample changes",
+    "Tobamovirus genus vs rRNA, Spearman R",
+    "p",
+    "Tobamovirus genus vs rRNA, sample-to-sample changes"
+   ],
+   [
+    "Bissell Point WWTP, MO",
+    "46",
+    "0.73",
+    "−0.53",
+    "1.53e-04",
+    "−0.25",
+    "−0.55",
+    "7.40e-05",
+    "−0.23"
+   ],
+   [
+    "Boise RWF, ID",
+    "70",
+    "0.49",
+    "−0.81",
+    "1.09e-17",
+    "−0.54",
+    "−0.74",
+    "3.25e-13",
+    "−0.62"
+   ],
+   [
+    "Boston DITP North, MA",
+    "76",
+    "0.69",
+    "−0.79",
+    "4.34e-17",
+    "−0.45",
+    "−0.85",
+    "7.66e-22",
+    "−0.55"
+   ],
+   [
+    "Boston DITP South, MA",
+    "76",
+    "0.74",
+    "−0.83",
+    "1.66e-20",
+    "−0.71",
+    "−0.83",
+    "4.56e-20",
+    "−0.70"
+   ],
+   [
+    "Central Oklahoma (OK-A), OK",
+    "32",
+    "0.57",
+    "−0.09",
+    "6.28e-01",
+    "0.01",
+    "−0.41",
+    "2.06e-02",
+    "−0.40"
+   ],
+   [
+    "Central Oklahoma (OK-B), OK",
+    "32",
+    "0.35",
+    "−0.07",
+    "7.09e-01",
+    "0.08",
+    "−0.30",
+    "9.67e-02",
+    "−0.05"
+   ],
+   [
+    "Chicago (CHI-A), IL",
+    "82",
+    "0.73",
+    "−0.68",
+    "2.13e-12",
+    "−0.49",
+    "−0.72",
+    "2.08e-14",
+    "−0.46"
+   ],
+   [
+    "Chicago (CHI-B), IL",
+    "76",
+    "0.72",
+    "−0.83",
+    "3.81e-20",
+    "−0.61",
+    "−0.83",
+    "1.42e-20",
+    "−0.55"
+   ],
+   [
+    "Chicago (CHI-D1), IL",
+    "76",
+    "0.74",
+    "−0.65",
+    "2.53e-10",
+    "−0.52",
+    "−0.59",
+    "2.20e-08",
+    "−0.51"
+   ],
+   [
+    "Chicago (CHI-D2), IL",
+    "76",
+    "0.71",
+    "−0.80",
+    "2.81e-18",
+    "−0.64",
+    "−0.77",
+    "4.70e-16",
+    "−0.61"
+   ],
+   [
+    "Coldwater Creek WWTP, MO",
+    "48",
+    "0.61",
+    "−0.54",
+    "6.73e-05",
+    "−0.71",
+    "−0.72",
+    "7.36e-09",
+    "−0.79"
+   ],
+   [
+    "Columbia WWTP, MO",
+    "119",
+    "0.56",
+    "−0.78",
+    "4.97e-26",
+    "−0.67",
+    "−0.82",
+    "1.22e-29",
+    "−0.62"
+   ],
+   [
+    "Kansas City Blue River WWTP, MO",
+    "34",
+    "0.49",
+    "−0.31",
+    "7.23e-02",
+    "−0.73",
+    "−0.65",
+    "3.35e-05",
+    "−0.82"
+   ],
+   [
+    "Kansas City Westside WWTP, MO",
+    "25",
+    "0.57",
+    "−0.77",
+    "6.31e-06",
+    "−0.79",
+    "−0.68",
+    "1.80e-04",
+    "−0.81"
+   ],
+   [
+    "Lemay WWTP, MO",
+    "46",
+    "0.68",
+    "−0.81",
+    "1.51e-11",
+    "−0.79",
+    "−0.82",
+    "3.35e-12",
+    "−0.76"
+   ],
+   [
+    "Miami-Dade CDWWTP, FL",
+    "12",
+    "0.82",
+    "−0.78",
+    "2.99e-03",
+    "−0.90",
+    "−0.75",
+    "5.12e-03",
+    "−0.89"
+   ],
+   [
+    "Milan WWTF, MO",
+    "39",
+    "0.57",
+    "−0.48",
+    "2.17e-03",
+    "−0.45",
+    "−0.61",
+    "3.10e-05",
+    "−0.25"
+   ],
+   [
+    "Missouri River WWTP, MO",
+    "42",
+    "0.56",
+    "−0.65",
+    "3.96e-06",
+    "−0.57",
+    "−0.67",
+    "1.35e-06",
+    "−0.55"
+   ],
+   [
+    "Monett WWTP, MO",
+    "42",
+    "0.41",
+    "−0.08",
+    "6.04e-01",
+    "−0.26",
+    "−0.24",
+    "1.32e-01",
+    "−0.22"
+   ],
+   [
+    "Ontario, CA",
+    "40",
+    "0.44",
+    "−0.03",
+    "8.45e-01",
+    "0.09",
+    "−0.22",
+    "1.81e-01",
+    "0.03"
+   ],
+   [
+    "Ottumwa WPCF, IA",
+    "58",
+    "0.54",
+    "−0.68",
+    "3.73e-09",
+    "−0.62",
+    "−0.65",
+    "4.24e-08",
+    "−0.61"
+   ],
+   [
+    "Palo Alto RWQCP, CA",
+    "31",
+    "0.67",
+    "−0.82",
+    "1.74e-08",
+    "−0.82",
+    "−0.91",
+    "9.42e-13",
+    "−0.86"
+   ],
+   [
+    "Riverside WQCP, CA",
+    "121",
+    "0.53",
+    "−0.72",
+    "5.41e-21",
+    "−0.69",
+    "−0.74",
+    "2.99e-22",
+    "−0.72"
+   ],
+   [
+    "Sacramento, CA",
+    "30",
+    "0.39",
+    "−0.46",
+    "1.04e-02",
+    "−0.72",
+    "−0.47",
+    "8.76e-03",
+    "−0.75"
+   ],
+   [
+    "Southern California, CA",
+    "96",
+    "0.89",
+    "−0.91",
+    "8.12e-38",
+    "−0.85",
+    "−0.86",
+    "6.77e-30",
+    "−0.85"
+   ],
+   [
+    "Median across sites",
+    "",
+    "0.57",
+    "−0.68",
+    "",
+    "−0.62",
+    "−0.72",
+    "",
+    "−0.61"
+   ]
+  ],
+  "label": "Supplementary Table S2."
+ },
+ {
+  "id": "S3",
+  "title": "Read counts and expected counting noise for each normalization marker.",
+  "body": " Read pairs assigned to each marker in the subsample used for taxonomic profiling (median 8 million read pairs per sample, n = 1,425 samples). The Poisson coefficient of variation (CV) is 100/√count and gives the relative noise expected from counting alone. SABC, strict-anaerobic-gut-bacteria composite.",
+  "rows": [
+   [
+    "Marker",
+    "Median read pairs per sample",
+    "5th percentile",
+    "Minimum",
+    "Poisson CV at median (%)",
+    "Poisson CV at 5th percentile (%)",
+    "Samples with fewer than 100 read pairs (%)",
+    "Samples with fewer than 30 read pairs (%)"
+   ],
+   [
+    "PMMoV",
+    "3,796",
+    "346",
+    "2",
+    "1.6",
+    "5.4",
+    "1.4",
+    "0.3"
+   ],
+   [
+    "ToBRFV",
+    "41,223",
+    "2,764",
+    "0",
+    "0.5",
+    "1.9",
+    "0.2",
+    "0.1"
+   ],
+   [
+    "Tobamovirus genus",
+    "60,165",
+    "4,166",
+    "8",
+    "0.4",
+    "1.5",
+    "0.1",
+    "0.1"
+   ],
+   [
+    "Human non-rRNA",
+    "6,001",
+    "908",
+    "29",
+    "1.3",
+    "3.3",
+    "0.2",
+    "0.1"
+   ],
+   [
+    "Crassvirales",
+    "260",
+    "8",
+    "0",
+    "6.2",
+    "34.9",
+    "28.1",
+    "13.7"
+   ],
+   [
+    "SABC",
+    "2,109",
+    "138",
+    "3",
+    "2.2",
+    "8.5",
+    "3.0",
+    "0.8"
+   ]
+  ],
+  "label": "Supplementary Table S3."
+ },
+ {
+  "id": "S5",
+  "title": "Paired differences in concordance between normalization approaches.",
+  "body": " For each site, Spearman R under one normalization was subtracted from R under another, and the median difference was tested against zero by two-sided Wilcoxon signed-rank test with Benjamini-Hochberg correction across combinations within each comparison. Confidence intervals and p values are reported where at least six sites (WW-PCR) or six states (Epic Cosmos, NHSN) contribute.",
+  "rows": [
+   [
+    "Pathogen",
+    "Comparison source",
+    "Sites",
+    "Tobamovirus genus − PMMoV, median difference in R (95% CI)",
+    "Tobamovirus genus − PMMoV, adjusted p",
+    "Tobamovirus genus − non-rRNA, median difference in R (95% CI)",
+    "Tobamovirus genus − non-rRNA, adjusted p",
+    "PMMoV − non-rRNA, median difference in R (95% CI)",
+    "PMMoV − non-rRNA, adjusted p"
+   ],
+   [
+    "SARS-CoV-2",
+    "WW-PCR",
+    "16",
+    "+0.046 (+0.008 to +0.140)",
+    "9.45e-02",
+    "+0.126 (+0.095 to +0.188)",
+    "3.39e-02",
+    "+0.113 (−0.016 to +0.177)",
+    "5.08e-01"
+   ],
+   [
+    "SARS-CoV-2",
+    "Epic Cosmos",
+    "25",
+    "+0.043 (−0.009 to +0.121)",
+    "8.89e-02",
+    "+0.103 (−0.008 to +0.285)",
+    "8.89e-02",
+    "+0.037 (−0.014 to +0.260)",
+    "5.08e-01"
+   ],
+   [
+    "SARS-CoV-2",
+    "NHSN",
+    "24",
+    "+0.119 (−0.002 to +0.199)",
+    "6.77e-02",
+    "+0.164 (+0.014 to +0.448)",
+    "5.80e-02",
+    "+0.036 (+0.008 to +0.359)",
+    "9.21e-01"
+   ],
+   [
+    "Influenza A",
+    "WW-PCR",
+    "9",
+    "+0.016 (−0.002 to +0.034)",
+    "8.89e-02",
+    "+0.043 (−0.064 to +0.089)",
+    "2.71e-01",
+    "+0.020 (−0.083 to +0.065)",
+    "9.21e-01"
+   ],
+   [
+    "Influenza A",
+    "Epic Cosmos",
+    "25",
+    "+0.009 (+0.004 to +0.027)",
+    "5.08e-02",
+    "+0.013 (+0.010 to +0.054)",
+    "3.39e-02",
+    "+0.003 (+0.002 to +0.024)",
+    "5.08e-01"
+   ],
+   [
+    "Influenza B",
+    "WW-PCR",
+    "5",
+    "0.000",
+    "—",
+    "+0.012",
+    "—",
+    "0.000",
+    "—"
+   ],
+   [
+    "Influenza B",
+    "Epic Cosmos",
+    "23",
+    "+0.007 (+0.002 to +0.022)",
+    "6.77e-02",
+    "+0.008 (0.000 to +0.039)",
+    "1.85e-01",
+    "0.000 (−0.010 to +0.025)",
+    "1.00e+00"
+   ],
+   [
+    "Influenza (combined)",
+    "Epic Cosmos",
+    "25",
+    "+0.022 (+0.007 to +0.027)",
+    "5.08e-02",
+    "+0.029 (+0.010 to +0.045)",
+    "4.06e-02",
+    "0.000 (−0.006 to +0.018)",
+    "1.00e+00"
+   ],
+   [
+    "Influenza (combined)",
+    "NHSN",
+    "24",
+    "+0.005 (+0.001 to +0.013)",
+    "4.06e-01",
+    "+0.013 (+0.002 to +0.049)",
+    "1.42e-01",
+    "+0.010 (+0.003 to +0.035)",
+    "5.08e-01"
+   ],
+   [
+    "RSV",
+    "WW-PCR",
+    "9",
+    "+0.008 (−0.013 to +0.046)",
+    "4.96e-01",
+    "−0.012 (−0.037 to +0.061)",
+    "7.34e-01",
+    "−0.001 (−0.021 to +0.023)",
+    "1.00e+00"
+   ],
+   [
+    "RSV",
+    "Epic Cosmos",
+    "25",
+    "+0.009 (+0.005 to +0.028)",
+    "1.02e-01",
+    "+0.013 (+0.002 to +0.038)",
+    "5.08e-02",
+    "−0.006 (−0.009 to +0.002)",
+    "1.00e+00"
+   ],
+   [
+    "RSV",
+    "NHSN",
+    "24",
+    "+0.003 (−0.002 to +0.019)",
+    "1.29e-01",
+    "+0.008 (+0.004 to +0.027)",
+    "1.13e-01",
+    "0.000 (−0.010 to +0.028)",
+    "1.00e+00"
+   ],
+   [
+    "HMPV",
+    "WW-PCR",
+    "5",
+    "+0.011",
+    "—",
+    "+0.008",
+    "—",
+    "+0.005",
+    "—"
+   ],
+   [
+    "HMPV",
+    "Epic Cosmos",
+    "25",
+    "+0.012 (0.000 to +0.051)",
+    "5.08e-02",
+    "+0.008 (+0.006 to +0.041)",
+    "4.06e-02",
+    "+0.004 (−0.017 to +0.006)",
+    "1.00e+00"
+   ],
+   [
+    "Norovirus",
+    "WW-PCR",
+    "5",
+    "−0.013",
+    "—",
+    "+0.016",
+    "—",
+    "+0.058",
+    "—"
+   ],
+   [
+    "Norovirus",
+    "Epic Cosmos",
+    "18",
+    "+0.054 (+0.006 to +0.297)",
+    "5.08e-02",
+    "+0.142 (+0.060 to +0.255)",
+    "3.39e-02",
+    "+0.038 (−0.069 to +0.138)",
+    "9.21e-01"
+   ],
+   [
+    "Rotavirus",
+    "WW-PCR",
+    "5",
+    "−0.044",
+    "—",
+    "−0.046",
+    "—",
+    "−0.007",
+    "—"
+   ],
+   [
+    "Enterovirus D68",
+    "WW-PCR",
+    "5",
+    "0.000",
+    "—",
+    "0.000",
+    "—",
+    "0.000",
+    "—"
+   ]
+  ],
+  "label": "Supplementary Table S5."
+ },
+ {
+  "id": "S6",
+  "title": "Sensitivity of tobamovirus genus normalization to the smoothing method.",
+  "body": " Median per-site ΔR (Spearman R for tobamovirus genus-normalized abundance minus R for total read relative abundance) for each pathogen and comparison source, computed with no smoothing, with centered moving averages of three, five and seven weeks, and with trailing moving averages of three and five weeks, which use only past observations. Baseline R is the median Spearman R for total read relative abundance. The final rows give the number of pathogen × comparison-source combinations with a positive median ΔR and the rank of tobamovirus genus among the seven denominators by the median of these medians.",
+  "rows": [
+   [
+    "Pathogen",
+    "Comparison source",
+    "Sites",
+    "Baseline R, no smoothing",
+    "Baseline R, primary",
+    "ΔR, None",
+    "ΔR, 3-week centered",
+    "ΔR, 5-week centered (primary)",
+    "ΔR, 7-week centered",
+    "ΔR, 3-week trailing",
+    "ΔR, 5-week trailing"
+   ],
+   [
+    "SARS-CoV-2",
+    "WW-PCR",
+    "16",
+    "0.25",
+    "0.38",
+    "+0.19",
+    "+0.35",
+    "+0.40",
+    "+0.39",
+    "+0.35",
+    "+0.44"
+   ],
+   [
+    "SARS-CoV-2",
+    "Epic Cosmos",
+    "25",
+    "0.54",
+    "0.65",
+    "+0.17",
+    "+0.18",
+    "+0.18",
+    "+0.15",
+    "+0.18",
+    "+0.17"
+   ],
+   [
+    "SARS-CoV-2",
+    "NHSN",
+    "24",
+    "0.39",
+    "0.49",
+    "+0.21",
+    "+0.22",
+    "+0.25",
+    "+0.30",
+    "+0.26",
+    "+0.28"
+   ],
+   [
+    "Influenza A",
+    "WW-PCR",
+    "9",
+    "0.56",
+    "0.68",
+    "+0.07",
+    "+0.09",
+    "+0.08",
+    "+0.12",
+    "+0.09",
+    "+0.08"
+   ],
+   [
+    "Influenza A",
+    "Epic Cosmos",
+    "25",
+    "0.70",
+    "0.79",
+    "+0.02",
+    "+0.03",
+    "+0.04",
+    "+0.03",
+    "+0.04",
+    "+0.03"
+   ],
+   [
+    "Influenza B",
+    "WW-PCR",
+    "5",
+    "0.70",
+    "0.89",
+    "+0.03",
+    "+0.02",
+    "+0.02",
+    "+0.02",
+    "+0.03",
+    "+0.02"
+   ],
+   [
+    "Influenza B",
+    "Epic Cosmos",
+    "23",
+    "0.60",
+    "0.87",
+    "+0.01",
+    "+0.02",
+    "+0.02",
+    "0.00",
+    "+0.02",
+    "+0.01"
+   ],
+   [
+    "Influenza (combined)",
+    "Epic Cosmos",
+    "25",
+    "0.72",
+    "0.80",
+    "+0.03",
+    "+0.03",
+    "+0.04",
+    "+0.03",
+    "+0.02",
+    "+0.03"
+   ],
+   [
+    "Influenza (combined)",
+    "NHSN",
+    "24",
+    "0.75",
+    "0.80",
+    "+0.03",
+    "+0.02",
+    "+0.03",
+    "+0.02",
+    "+0.03",
+    "+0.01"
+   ],
+   [
+    "RSV",
+    "WW-PCR",
+    "9",
+    "0.50",
+    "0.79",
+    "+0.01",
+    "+0.02",
+    "+0.04",
+    "+0.02",
+    "+0.03",
+    "+0.05"
+   ],
+   [
+    "RSV",
+    "Epic Cosmos",
+    "25",
+    "0.67",
+    "0.81",
+    "+0.03",
+    "+0.02",
+    "+0.01",
+    "+0.02",
+    "+0.02",
+    "+0.02"
+   ],
+   [
+    "RSV",
+    "NHSN",
+    "24",
+    "0.62",
+    "0.76",
+    "+0.02",
+    "+0.01",
+    "+0.01",
+    "+0.01",
+    "+0.01",
+    "0.00"
+   ],
+   [
+    "HMPV",
+    "WW-PCR",
+    "5",
+    "0.29",
+    "0.54",
+    "0.00",
+    "+0.01",
+    "+0.04",
+    "+0.07",
+    "+0.01",
+    "+0.04"
+   ],
+   [
+    "HMPV",
+    "Epic Cosmos",
+    "25",
+    "0.22",
+    "0.67",
+    "+0.01",
+    "+0.02",
+    "+0.02",
+    "+0.05",
+    "+0.02",
+    "+0.01"
+   ],
+   [
+    "Norovirus",
+    "WW-PCR",
+    "5",
+    "0.58",
+    "0.86",
+    "+0.38",
+    "+0.17",
+    "+0.12",
+    "+0.10",
+    "+0.18",
+    "+0.14"
+   ],
+   [
+    "Norovirus",
+    "Epic Cosmos",
+    "18",
+    "0.17",
+    "0.30",
+    "+0.37",
+    "+0.33",
+    "+0.30",
+    "+0.29",
+    "+0.33",
+    "+0.27"
+   ],
+   [
+    "Rotavirus",
+    "WW-PCR",
+    "5",
+    "0.73",
+    "0.78",
+    "−0.07",
+    "−0.08",
+    "−0.05",
+    "−0.07",
+    "−0.11",
+    "−0.07"
+   ],
+   [
+    "Enterovirus D68",
+    "WW-PCR",
+    "5",
+    "0.25",
+    "0.41",
+    "0.00",
+    "0.00",
+    "+0.01",
+    "+0.02",
+    "0.00",
+    "0.00"
+   ],
+   [
+    "Combinations with positive median ΔR",
+    "",
+    "",
+    "",
+    "",
+    "17 of 18",
+    "16 of 18",
+    "17 of 18",
+    "17 of 18",
+    "16 of 18",
+    "16 of 18"
+   ],
+   [
+    "Rank among seven denominators",
+    "",
+    "",
+    "",
+    "",
+    "1",
+    "2",
+    "1",
+    "2",
+    "1",
+    "1"
+   ]
+  ],
+  "label": "Supplementary Table S6."
+ },
+ {
+  "id": "S7",
+  "title": "Tobamovirus genus normalization in the first and second halves of each site's time series.",
+  "body": " Each site's overlapping weeks with a comparator were split at the midpoint, and ΔR for tobamovirus genus normalization was computed separately in each half. Sites were included when both halves met the minimum requirements of the primary analysis, so site counts are lower than in Supplementary Table S4. Confidence intervals are reported where at least six sites (WW-PCR) or six states (Epic Cosmos, NHSN) contribute.",
+  "rows": [
+   [
+    "Pathogen",
+    "Comparison source",
+    "Sites",
+    "First half, median ΔR (95% CI)",
+    "First half, sites with ΔR > 0",
+    "Second half, median ΔR (95% CI)",
+    "Second half, sites with ΔR > 0"
+   ],
+   [
+    "SARS-CoV-2",
+    "WW-PCR",
+    "15",
+    "+0.19 (−0.06 to +0.54)",
+    "10 of 15",
+    "+0.19 (0.00 to +0.30)",
+    "12 of 15"
+   ],
+   [
+    "SARS-CoV-2",
+    "Epic Cosmos",
+    "24",
+    "+0.30 (+0.02 to +0.70)",
+    "17 of 24",
+    "+0.08 (+0.02 to +0.30)",
+    "19 of 24"
+   ],
+   [
+    "SARS-CoV-2",
+    "NHSN",
+    "24",
+    "+0.32 (+0.10 to +0.60)",
+    "18 of 24",
+    "+0.25 (+0.10 to +0.69)",
+    "22 of 24"
+   ],
+   [
+    "Influenza A",
+    "WW-PCR",
+    "9",
+    "+0.06 (−0.05 to +0.25)",
+    "5 of 9",
+    "+0.14 (0.00 to +0.28)",
+    "7 of 9"
+   ],
+   [
+    "Influenza A",
+    "Epic Cosmos",
+    "19",
+    "+0.04 (0.00 to +0.19)",
+    "11 of 19",
+    "+0.03 (0.00 to +0.08)",
+    "15 of 19"
+   ],
+   [
+    "Influenza B",
+    "WW-PCR",
+    "4",
+    "+0.03",
+    "3 of 4",
+    "+0.02",
+    "4 of 4"
+   ],
+   [
+    "Influenza B",
+    "Epic Cosmos",
+    "13",
+    "+0.01 (0.00 to +0.18)",
+    "7 of 13",
+    "+0.02 (+0.01 to +0.13)",
+    "12 of 13"
+   ],
+   [
+    "Influenza (combined)",
+    "Epic Cosmos",
+    "23",
+    "0.00 (−0.01 to +0.23)",
+    "10 of 23",
+    "+0.10 (0.00 to +0.19)",
+    "18 of 23"
+   ],
+   [
+    "Influenza (combined)",
+    "NHSN",
+    "22",
+    "+0.01 (−0.01 to +0.30)",
+    "11 of 22",
+    "+0.02 (0.00 to +0.20)",
+    "13 of 22"
+   ],
+   [
+    "RSV",
+    "WW-PCR",
+    "8",
+    "−0.01 (−0.04 to +0.17)",
+    "4 of 8",
+    "+0.01 (−0.02 to +0.12)",
+    "4 of 8"
+   ],
+   [
+    "RSV",
+    "Epic Cosmos",
+    "18",
+    "0.00 (0.00 to +0.13)",
+    "9 of 18",
+    "+0.02 (+0.02 to +0.06)",
+    "13 of 18"
+   ],
+   [
+    "RSV",
+    "NHSN",
+    "22",
+    "0.00 (0.00 to +0.11)",
+    "8 of 22",
+    "+0.02 (+0.01 to +0.03)",
+    "16 of 22"
+   ],
+   [
+    "HMPV",
+    "WW-PCR",
+    "5",
+    "0.00",
+    "1 of 5",
+    "+0.02",
+    "3 of 5"
+   ],
+   [
+    "HMPV",
+    "Epic Cosmos",
+    "13",
+    "0.00 (−0.01 to +0.06)",
+    "6 of 13",
+    "+0.08 (+0.02 to +0.14)",
+    "10 of 13"
+   ],
+   [
+    "Norovirus",
+    "WW-PCR",
+    "5",
+    "+0.03",
+    "4 of 5",
+    "+0.20",
+    "3 of 5"
+   ],
+   [
+    "Norovirus",
+    "Epic Cosmos",
+    "16",
+    "+0.17 (+0.13 to +0.35)",
+    "14 of 16",
+    "+0.29 (−0.03 to +0.42)",
+    "13 of 16"
+   ],
+   [
+    "Rotavirus",
+    "WW-PCR",
+    "4",
+    "−0.10",
+    "1 of 4",
+    "+0.04",
+    "3 of 4"
+   ],
+   [
+    "Enterovirus D68",
+    "WW-PCR",
+    "3",
+    "0.00",
+    "0 of 3",
+    "0.00",
+    "0 of 3"
+   ]
+  ],
+  "label": "Supplementary Table S7."
+ },
+ {
+  "id": "S8",
+  "title": "Confidence intervals for median ΔR with and without resampling of weeks within each time series.",
+  "body": " Median per-site ΔR for tobamovirus genus normalization. The first interval is the one reported in the main text and resamples sites (WW-PCR) or states (Epic Cosmos, NHSN), treating each site's correlation as fixed; it is reported where at least six sites or states contribute. The second interval comes from a two-stage bootstrap that first resamples blocks of weeks within each site's time series and then resamples sites or states, so it also reflects uncertainty in each site's correlation. The final column weights each site by its number of overlapping weeks.",
+  "rows": [
+   [
+    "Pathogen",
+    "Comparison source",
+    "Sites",
+    "Weeks of overlap (range)",
+    "Median ΔR",
+    "95% CI, sites or states resampled",
+    "95% CI, weeks and sites resampled",
+    "Median ΔR weighted by weeks"
+   ],
+   [
+    "SARS-CoV-2",
+    "WW-PCR",
+    "16",
+    "18 to 114",
+    "+0.40",
+    "+0.176 to +0.577",
+    "+0.066 to +0.650",
+    "+0.44"
+   ],
+   [
+    "SARS-CoV-2",
+    "Epic Cosmos",
+    "25",
+    "11 to 118",
+    "+0.18",
+    "−0.013 to +0.554",
+    "−0.020 to +0.550",
+    "+0.27"
+   ],
+   [
+    "SARS-CoV-2",
+    "NHSN",
+    "24",
+    "20 to 114",
+    "+0.25",
+    "+0.092 to +0.765",
+    "+0.053 to +0.689",
+    "+0.41"
+   ],
+   [
+    "Influenza A",
+    "WW-PCR",
+    "9",
+    "31 to 82",
+    "+0.08",
+    "+0.026 to +0.203",
+    "−0.006 to +0.238",
+    "+0.07"
+   ],
+   [
+    "Influenza A",
+    "Epic Cosmos",
+    "25",
+    "11 to 118",
+    "+0.04",
+    "+0.025 to +0.112",
+    "+0.003 to +0.120",
+    "+0.06"
+   ],
+   [
+    "Influenza B",
+    "WW-PCR",
+    "5",
+    "31 to 49",
+    "+0.02",
+    "—",
+    "−0.012 to +0.096",
+    "+0.02"
+   ],
+   [
+    "Influenza B",
+    "Epic Cosmos",
+    "23",
+    "24 to 118",
+    "+0.02",
+    "+0.001 to +0.053",
+    "0.000 to +0.062",
+    "+0.03"
+   ],
+   [
+    "Influenza (combined)",
+    "Epic Cosmos",
+    "25",
+    "11 to 118",
+    "+0.04",
+    "+0.011 to +0.136",
+    "0.000 to +0.147",
+    "+0.10"
+   ],
+   [
+    "Influenza (combined)",
+    "NHSN",
+    "24",
+    "20 to 114",
+    "+0.03",
+    "−0.005 to +0.136",
+    "−0.001 to +0.157",
+    "+0.05"
+   ],
+   [
+    "RSV",
+    "WW-PCR",
+    "9",
+    "31 to 82",
+    "+0.04",
+    "−0.018 to +0.120",
+    "−0.025 to +0.123",
+    "+0.01"
+   ],
+   [
+    "RSV",
+    "Epic Cosmos",
+    "25",
+    "11 to 118",
+    "+0.01",
+    "+0.007 to +0.055",
+    "0.000 to +0.060",
+    "+0.02"
+   ],
+   [
+    "RSV",
+    "NHSN",
+    "24",
+    "20 to 114",
+    "+0.01",
+    "0.000 to +0.095",
+    "0.000 to +0.084",
+    "+0.01"
+   ],
+   [
+    "HMPV",
+    "WW-PCR",
+    "5",
+    "31 to 49",
+    "+0.04",
+    "—",
+    "−0.004 to +0.350",
+    "+0.04"
+   ],
+   [
+    "HMPV",
+    "Epic Cosmos",
+    "25",
+    "11 to 118",
+    "+0.02",
+    "+0.003 to +0.106",
+    "0.000 to +0.104",
+    "+0.04"
+   ],
+   [
+    "Norovirus",
+    "WW-PCR",
+    "5",
+    "31 to 49",
+    "+0.12",
+    "—",
+    "−0.274 to +0.806",
+    "+0.12"
+   ],
+   [
+    "Norovirus",
+    "Epic Cosmos",
+    "18",
+    "11 to 118",
+    "+0.30",
+    "+0.205 to +0.583",
+    "+0.142 to +0.633",
+    "+0.30"
+   ],
+   [
+    "Rotavirus",
+    "WW-PCR",
+    "5",
+    "19 to 29",
+    "−0.05",
+    "—",
+    "−0.417 to +0.150",
+    "−0.05"
+   ],
+   [
+    "Enterovirus D68",
+    "WW-PCR",
+    "5",
+    "31 to 49",
+    "+0.01",
+    "—",
+    "−0.011 to +0.098",
+    "+0.01"
+   ]
+  ],
+  "label": "Supplementary Table S8."
+ },
+ {
+  "id": "S9",
+  "title": "Sample-level regression of total read relative abundance within sites.",
+  "body": " For each site and comparison source, log10 total read relative abundance of each sample was regressed on the log10 comparator value for the same week, with a separate intercept and slope for each series, and on the log10 tobamovirus fraction of reads (one-marker model). A coefficient of 1 means that pathogen abundance changes in exact proportion with the tobamovirus fraction, as normalization assumes. In a second model, the tobamovirus fraction was replaced by its two factors, the log10 non-rRNA share of reads and the log10 tobamovirus share of non-rRNA reads, which separates the rRNA correction from the rest. The discrepancy is the within-series variation in abundance that the comparator does not explain. Sequencing depth (log10 read pairs) and calendar season (two annual harmonics) were added to the model with both shares. Samples without pathogen reads and series with fewer than 12 samples were excluded, and first differences are between consecutive samples at most 14 days apart. Values in parentheses are 95% confidence intervals from 2,000 bootstrap resamples of states, the unit of inference for Epic Cosmos and National Healthcare Safety Network comparisons. For the site counts, the series of each site were pooled. An observation is one sample in one series, so a sample compared with several sources is counted once for each.",
+  "rows": [
+   [
+    "Quantity",
+    "SARS-CoV-2, all sources",
+    "SARS-CoV-2, WW-PCR",
+    "SARS-CoV-2, Epic Cosmos",
+    "SARS-CoV-2, NHSN",
+    "Norovirus, all sources"
+   ],
+   [
+    "Observations (series; sites)",
+    "3,292 (64; 24)",
+    "827 (16; 16)",
+    "1,271 (24; 24)",
+    "1,194 (24; 24)",
+    "979 (19; 15)"
+   ],
+   [
+    "Coefficient, tobamovirus fraction of reads (one-marker model)",
+    "0.80 (0.69 to 0.87)",
+    "0.75 (0.69 to 0.84)",
+    "0.78 (0.65 to 0.89)",
+    "0.85 (0.71 to 0.94)",
+    "0.76 (0.66 to 0.81)"
+   ],
+   [
+    "Coefficient after first-differencing, tobamovirus fraction of reads",
+    "0.80 (0.68 to 0.85)",
+    "0.81 (0.70 to 0.85)",
+    "0.78 (0.67 to 0.83)",
+    "0.84 (0.73 to 0.88)",
+    "0.95 (0.91 to 1.00)"
+   ],
+   [
+    "Coefficient, non-rRNA share of reads",
+    "0.87 (0.77 to 0.95)",
+    "0.88 (0.76 to 1.00)",
+    "0.82 (0.72 to 0.88)",
+    "0.93 (0.81 to 1.04)",
+    "0.92 (0.76 to 1.08)"
+   ],
+   [
+    "Coefficient, tobamovirus share of non-rRNA reads",
+    "0.74 (0.55 to 0.83)",
+    "0.67 (0.55 to 0.84)",
+    "0.75 (0.47 to 0.90)",
+    "0.79 (0.60 to 0.86)",
+    "0.67 (0.28 to 0.78)"
+   ],
+   [
+    "Discrepancy variance explained by both shares (%)",
+    "49 (36 to 60)",
+    "50 (40 to 68)",
+    "49 (35 to 62)",
+    "48 (34 to 61)",
+    "63 (50 to 75)"
+   ],
+   [
+    "Added by sequencing depth (%)",
+    "0 (0 to 0)",
+    "0 (0 to 0)",
+    "0 (0 to 0)",
+    "0 (0 to 1)",
+    "0 (0 to 0)"
+   ],
+   [
+    "Added by calendar season (%)",
+    "3 (1 to 8)",
+    "8 (6 to 13)",
+    "2 (1 to 6)",
+    "5 (2 to 13)",
+    "14 (6 to 23)"
+   ],
+   [
+    "Explained by calendar season alone (%)",
+    "16 (12 to 34)",
+    "16 (11 to 48)",
+    "15 (10 to 29)",
+    "21 (16 to 34)",
+    "10 (7 to 22)"
+   ],
+   [
+    "Discrepancy variance removed by non-rRNA normalization (%)",
+    "30 (24 to 37)",
+    "33 (28 to 43)",
+    "30 (23 to 38)",
+    "29 (22 to 35)",
+    "38 (24 to 53)"
+   ],
+   [
+    "Discrepancy variance removed by tobamovirus genus normalization (%)",
+    "45 (31 to 57)",
+    "44 (35 to 64)",
+    "45 (24 to 59)",
+    "47 (29 to 59)",
+    "55 (32 to 70)"
+   ],
+   [
+    "Sites where tobamovirus genus normalization reduced the discrepancy variance",
+    "20 of 24",
+    "16 of 16",
+    "18 of 24",
+    "21 of 24",
+    "14 of 15"
+   ],
+   [
+    "Median across sites of discrepancy variance removed by tobamovirus genus normalization (%)",
+    "37",
+    "40",
+    "38",
+    "39",
+    "60"
+   ],
+   [
+    "Coefficient after first-differencing, non-rRNA share of reads",
+    "0.85 (0.74 to 0.90)",
+    "0.81 (0.56 to 0.90)",
+    "0.82 (0.72 to 0.88)",
+    "0.89 (0.79 to 0.96)",
+    "1.04 (0.92 to 1.11)"
+   ],
+   [
+    "Coefficient after first-differencing, tobamovirus share of non-rRNA reads",
+    "0.77 (0.50 to 0.87)",
+    "0.81 (0.63 to 1.02)",
+    "0.74 (0.48 to 0.87)",
+    "0.79 (0.56 to 0.89)",
+    "0.89 (0.79 to 0.91)"
+   ]
+  ],
+  "label": "Supplementary Table S9."
+ },
+ {
+  "id": "S10",
+  "title": "Variance components of ΔR under tobamovirus genus normalization.",
+  "body": " Linear mixed models of per-site ΔR (297 values from 25 sites in eight states) with random intercepts for pathogen × comparison source, state, site, and site × pathogen, fit by restricted maximum likelihood. The site × pathogen intercept accounts for the same wastewater series being compared with up to three sources. Models were fit without covariates, with series length (weeks of overlap with the comparison source), with compositional variation (the standard deviation of the five-week smoothed log10 tobamovirus fraction over the weeks of each series), and with both. Intervals for the variance shares of the model without covariates are 95% intervals from a parametric bootstrap (500 draws). When compositional variation was split into the state mean and the deviation of each series from it, the coefficients were +0.045 (standard error 0.022; p = 0.039) between states and +0.034 (0.015; p = 0.021) within states. The model assumes residuals with equal variance, whereas ΔR is bounded and the residual standard deviation ranged from 0.02 to 0.19 across pathogen × comparison source combinations, so the variance shares mainly describe the combinations with the most variable ΔR. The coefficient for compositional variation was also positive for the difference of Fisher z-transformed correlations (+0.056; standard error 0.023; p = 0.013) and for the percentile rank of ΔR within each pathogen × comparison source (+0.062; 0.019; p = 0.001).",
+  "rows": [
+   [
+    "Term",
+    "No covariate",
+    "Series length",
+    "Compositional variation",
+    "Both covariates"
+   ],
+   [
+    "Pathogen × comparison source, share of variance (%)",
+    "35 (16 to 51)",
+    "35",
+    "38",
+    "40"
+   ],
+   [
+    "State, share of variance (%)",
+    "12 (0 to 28)",
+    "12",
+    "6",
+    "5"
+   ],
+   [
+    "Site, share of variance (%)",
+    "0 (0 to 5)",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "Site × pathogen, share of variance (%)",
+    "30 (19 to 44)",
+    "30",
+    "32",
+    "32"
+   ],
+   [
+    "Residual, share of variance (%)",
+    "23 (15 to 34)",
+    "23",
+    "24",
+    "22"
+   ],
+   [
+    "Series length, change in ΔR per ten weeks (standard error; p)",
+    "—",
+    "+0.003 (0.007; 0.62)",
+    "—",
+    "−0.008 (0.008; 0.29)"
+   ],
+   [
+    "Compositional variation, change in ΔR per 0.1 log10 units (standard error; p)",
+    "—",
+    "—",
+    "+0.037 (0.013; 0.004)",
+    "+0.048 (0.018; 0.007)"
+   ]
+  ],
+  "label": "Supplementary Table S10."
+ },
+ {
+  "id": "S11",
+  "title": "Association of concordance and ΔR with the population served by each site.",
+  "body": " Spearman correlation across the 24 sites with a disclosed sewershed population, for comparisons with Epic Cosmos and National Healthcare Safety Network data. To pool across pathogens, the median for each pathogen and comparison source was subtracted from each site's value and the results were averaged within each site. The share of the state population served is the sewershed population divided by the 2024 state population (U.S. Census Bureau). The last two rows give the partial rank correlation of ΔR with the share of the state population served and with compositional variation (the standard deviation of the five-week smoothed log10 tobamovirus fraction over each site's series), each adjusted for the other.",
+  "rows": [
+   [
+    "Outcome",
+    "Sewershed measure",
+    "Spearman ρ",
+    "p",
+    "Sites"
+   ],
+   [
+    "Concordance under tobamovirus genus normalization",
+    "Population served",
+    "−0.12",
+    "0.58",
+    "24"
+   ],
+   [
+    "Concordance under tobamovirus genus normalization",
+    "Share of state population served",
+    "−0.13",
+    "0.54",
+    "24"
+   ],
+   [
+    "ΔR",
+    "Population served",
+    "0.22",
+    "0.31",
+    "24"
+   ],
+   [
+    "ΔR",
+    "Share of state population served",
+    "0.46",
+    "0.024",
+    "24"
+   ],
+   [
+    "ΔR",
+    "Share of state population served, adjusted for compositional variation (partial rank correlation)",
+    "0.34",
+    "0.11",
+    "24"
+   ],
+   [
+    "ΔR",
+    "Compositional variation, adjusted for share of state population served (partial rank correlation)",
+    "0.68",
+    "0.0004",
+    "24"
+   ]
+  ],
+  "label": "Supplementary Table S11."
+ },
+ {
+  "id": "S13",
+  "title": "Paired comparison of WW-MGS and WW-PCR concordance with clinical data at sites with both measurements.",
+  "body": " For each pathogen and clinical comparator, Spearman R against the comparator was computed for raw WW-PCR concentration, WW-MGS total read relative abundance, and tobamovirus genus-normalized WW-MGS, using the same sites and the same weeks for all three. Differences are per-site R for WW-MGS minus R for WW-PCR, so positive values indicate higher concordance for WW-MGS. Confidence intervals (state-clustered bootstrap) and two-sided Wilcoxon signed-rank p values are reported where at least six states contribute. Sites compared against WW-PCR were limited to those with WastewaterSCAN or NWSS data for the pathogen.",
+  "rows": [
+   [
+    "Pathogen",
+    "Clinical comparator",
+    "Sites (states)",
+    "Median R, WW-PCR",
+    "Median R, WW-MGS total read",
+    "Median R, WW-MGS tobamovirus-normalized",
+    "Median difference, tobamovirus-normalized − WW-PCR (95% CI)",
+    "p",
+    "Sites where WW-MGS is higher",
+    "Median difference, total read − WW-PCR"
+   ],
+   [
+    "SARS-CoV-2",
+    "Epic Cosmos",
+    "16 (6)",
+    "0.58",
+    "0.50",
+    "0.83",
+    "+0.15 (−0.11 to +0.33)",
+    "1.00e+00",
+    "11 of 16",
+    "−0.22"
+   ],
+   [
+    "SARS-CoV-2",
+    "NHSN",
+    "16 (6)",
+    "0.71",
+    "0.29",
+    "0.77",
+    "+0.06 (−0.20 to +0.26)",
+    "5.62e-01",
+    "10 of 16",
+    "−0.42"
+   ],
+   [
+    "Influenza A",
+    "Epic Cosmos",
+    "9 (5)",
+    "0.87",
+    "0.54",
+    "0.74",
+    "−0.20",
+    "—",
+    "1 of 9",
+    "−0.35"
+   ],
+   [
+    "Influenza B",
+    "Epic Cosmos",
+    "5 (4)",
+    "0.78",
+    "0.75",
+    "0.79",
+    "+0.01",
+    "—",
+    "3 of 5",
+    "−0.03"
+   ],
+   [
+    "RSV",
+    "Epic Cosmos",
+    "9 (5)",
+    "0.87",
+    "0.70",
+    "0.80",
+    "−0.11",
+    "—",
+    "2 of 9",
+    "−0.13"
+   ],
+   [
+    "RSV",
+    "NHSN",
+    "9 (5)",
+    "0.93",
+    "0.79",
+    "0.85",
+    "−0.08",
+    "—",
+    "1 of 9",
+    "−0.15"
+   ],
+   [
+    "HMPV",
+    "Epic Cosmos",
+    "5 (4)",
+    "0.76",
+    "0.60",
+    "0.61",
+    "−0.06",
+    "—",
+    "1 of 5",
+    "−0.18"
+   ]
+  ],
+  "label": "Supplementary Table S13."
+ },
+ {
+  "id": "S15",
+  "title": "Sensitivity of tobamovirus genus normalization to deduplication of pathogen reads.",
+  "body": " Median per-site ΔR for tobamovirus genus normalization computed from all pathogen read pairs (primary analysis) and from pathogen read pairs after removal of duplicates identified by alignment coordinates. Denominators were unchanged. Duplicate read pairs are the percentage of a pathogen's read pairs removed in the median sample with at least ten read pairs of that pathogen. Confidence intervals are reported where at least six sites (WW-PCR) or six states (Epic Cosmos, NHSN) contribute.",
+  "rows": [
+   [
+    "Pathogen",
+    "Comparison source",
+    "Sites",
+    "Duplicate read pairs, median sample (%)",
+    "Median ΔR, all read pairs",
+    "Median ΔR, deduplicated (95% CI)",
+    "Change"
+   ],
+   [
+    "SARS-CoV-2",
+    "WW-PCR",
+    "16",
+    "10",
+    "+0.40",
+    "+0.29 (+0.14 to +0.52)",
+    "−0.11"
+   ],
+   [
+    "SARS-CoV-2",
+    "Epic Cosmos",
+    "25",
+    "10",
+    "+0.18",
+    "+0.12 (+0.03 to +0.48)",
+    "−0.06"
+   ],
+   [
+    "SARS-CoV-2",
+    "NHSN",
+    "24",
+    "10",
+    "+0.25",
+    "+0.23 (+0.08 to +0.78)",
+    "−0.02"
+   ],
+   [
+    "Influenza A",
+    "WW-PCR",
+    "9",
+    "42",
+    "+0.08",
+    "+0.07 (+0.02 to +0.18)",
+    "0.00"
+   ],
+   [
+    "Influenza A",
+    "Epic Cosmos",
+    "25",
+    "42",
+    "+0.04",
+    "+0.02 (0.00 to +0.09)",
+    "−0.02"
+   ],
+   [
+    "Influenza B",
+    "WW-PCR",
+    "5",
+    "48",
+    "+0.02",
+    "+0.01",
+    "0.00"
+   ],
+   [
+    "Influenza B",
+    "Epic Cosmos",
+    "23",
+    "48",
+    "+0.02",
+    "+0.02 (0.00 to +0.07)",
+    "0.00"
+   ],
+   [
+    "Influenza (combined)",
+    "Epic Cosmos",
+    "25",
+    "—",
+    "+0.04",
+    "+0.03 (0.00 to +0.09)",
+    "−0.01"
+   ],
+   [
+    "Influenza (combined)",
+    "NHSN",
+    "24",
+    "—",
+    "+0.03",
+    "+0.03 (0.00 to +0.10)",
+    "0.00"
+   ],
+   [
+    "RSV",
+    "WW-PCR",
+    "9",
+    "22",
+    "+0.04",
+    "+0.02 (−0.02 to +0.13)",
+    "−0.02"
+   ],
+   [
+    "RSV",
+    "Epic Cosmos",
+    "25",
+    "22",
+    "+0.01",
+    "+0.02 (0.00 to +0.05)",
+    "+0.01"
+   ],
+   [
+    "RSV",
+    "NHSN",
+    "24",
+    "22",
+    "+0.01",
+    "+0.01 (0.00 to +0.09)",
+    "0.00"
+   ],
+   [
+    "HMPV",
+    "WW-PCR",
+    "5",
+    "50",
+    "+0.04",
+    "+0.02",
+    "−0.01"
+   ],
+   [
+    "HMPV",
+    "Epic Cosmos",
+    "25",
+    "50",
+    "+0.02",
+    "+0.01 (0.00 to +0.06)",
+    "−0.01"
+   ],
+   [
+    "Norovirus",
+    "WW-PCR",
+    "5",
+    "48",
+    "+0.12",
+    "+0.06",
+    "−0.06"
+   ],
+   [
+    "Norovirus",
+    "Epic Cosmos",
+    "18",
+    "48",
+    "+0.30",
+    "+0.17 (+0.09 to +0.32)",
+    "−0.13"
+   ],
+   [
+    "Rotavirus",
+    "WW-PCR",
+    "5",
+    "35",
+    "−0.05",
+    "−0.17",
+    "−0.11"
+   ],
+   [
+    "Enterovirus D68",
+    "WW-PCR",
+    "5",
+    "64",
+    "+0.01",
+    "0.00",
+    "−0.01"
+   ]
+  ],
+  "label": "Supplementary Table S15."
+ }
+]

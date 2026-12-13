@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the preprint below."
 type: software
-title: "Establishing wastewater metagenomics as a quantitative pathogen monitoring tool with normalization"
+title: "Establishing wastewater metagenomics as a quantitative pathogen trend monitoring tool"
 authors:
   - family-names: Justen
     given-names: Lennart J.

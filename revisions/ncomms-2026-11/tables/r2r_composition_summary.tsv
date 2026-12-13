@@ -1,0 +1,18 @@
+analysis	subset	quantity	estimate	ci_low	ci_high	n	n_sites	p
+split half	All pathogens and sources	Spearman rho, change in dR vs change in compositional variation	0.4279007997717962	0.23622085946217453	0.5695495132066293	247	24	
+split half	SARS-CoV-2	Spearman rho, change in dR vs change in compositional variation	0.5315380184331797	0.28955162214375174	0.7139760663007682	63	24	
+split half	Clinical sources	Spearman rho, change in dR vs change in compositional variation	0.4652441117537753	0.25379981496148035	0.6305944519037452	194	24	
+split half	WW-PCR	Spearman rho, change in dR vs change in compositional variation	0.31803671299652525	-0.10022549768151268	0.6440765265409243	53	15	
+split half	Epic Cosmos	Spearman rho, change in dR vs change in compositional variation	0.4506784188893093	0.22793605514720117	0.6151106296740716	126	24	
+split half	NHSN	Spearman rho, change in dR vs change in compositional variation	0.48408802590225325	0.22721055148392727	0.6613567143238266	68	24	
+across sites	SARS-CoV-2 / pcr	Spearman rho, dR vs compositional variation	0.6794117647058824			16	16	0.0037934326691597448
+across sites	SARS-CoV-2 / pcr	Spearman rho, dR vs series length	0.27408159356250644			16	16	0.3043086052803075
+across sites	SARS-CoV-2 / epic	Spearman rho, dR vs compositional variation	0.7384615384615385			25	25	2.5007668816979195e-05
+across sites	SARS-CoV-2 / epic	Spearman rho, dR vs series length	0.6245197893619706			25	25	0.000846924089519581
+across sites	SARS-CoV-2 / nhsn	Spearman rho, dR vs compositional variation	0.8182608695652173			24	24	1.0339710495710754e-06
+across sites	SARS-CoV-2 / nhsn	Spearman rho, dR vs series length	0.789535304800489			24	24	4.499584386698423e-06
+across sites	All sites	Spearman rho, series length vs compositional variation	0.8436225485692892			25	25	1.179358841971309e-07
+population	Sites with disclosed population	Spearman rho, pooled dR vs share of state population	0.4591304347826086			24	24	0.024015134743792042
+population	Sites with disclosed population	Spearman rho, pooled dR vs compositional variation	0.7208695652173912			24	24	7.072723701422154e-05
+population	Sites with disclosed population	Partial rank correlation, pooled dR vs share of state population given compositional variation	0.3385903803148117			24	24	0.11402447606322785
+population	Sites with disclosed population	Partial rank correlation, pooled dR vs compositional variation given share of state population	0.6790630804641365			24	24	0.00036678550062673116
