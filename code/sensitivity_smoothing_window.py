@@ -51,7 +51,7 @@ def _make_smoother(window):
     """Drop-in replacement for ``compute_correlations._smooth`` that
     threads ``smooth_window`` through to ``calculate_mmwr_smoothed_trend``.
     Forwards the ``kernel`` keyword introduced for source-specific
-    inference (Epic/NHSN → arithmetic, WW → log1p)."""
+    inference (Epic/NHSN and WW-MGS → arithmetic, WW-PCR → log1p)."""
     def smoother(df, date_col, value_col, kernel="log1p"):
         valid = df[df[value_col].notna() & (df[value_col] >= 0)].copy()
         if valid.empty:

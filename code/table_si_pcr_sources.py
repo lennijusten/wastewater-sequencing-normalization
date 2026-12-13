@@ -130,8 +130,8 @@ def _load_raw_nwss_sources():
             # An NWSS cache shard might be missing, truncated, or empty;
             # skip it and continue building from the remaining files.
             continue
-        # Downloader uses ``site`` for the sewershed id; normalize to the
-        # state-level CSV column name used in the older cache.
+        # Shards name the sewershed id column ``site`` or ``sewershed_id``;
+        # normalize to ``sewershed_id``.
         site_col = "site" if "site" in df.columns else "sewershed_id"
         if site_col not in df.columns or "source" not in df.columns:
             continue
@@ -266,8 +266,7 @@ def generate_table():
     #   <unique sites> (<(site × sequencing lab) combinations>)
     # All samples come from the MU sequencing pipeline, so each site
     # contributes one entry to the normalization analysis (no per-lab
-    # splits). The previous "site × lab combination" framing collapses
-    # to a plain per-site count.
+    # splits), and the combination count equals the per-site count.
     # ----------------------------------------------------------------
     n_total_sites = len(table)
     used_mask = table["Status"] == "used"

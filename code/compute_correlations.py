@@ -23,9 +23,11 @@ Outputs: ``tables/normalization_correlations.tsv`` with one row per
   or one non-zero week on either side produce undefined or degenerate
   correlations.
 
-Zero values pass through the smoother (``log1p(0) = 0`` keeps the
-geometric mean finite). Negatives and NaNs are dropped before
-smoothing. See ``code/smoothing.py`` for the kernel.
+WW-MGS series and the clinical sources (Epic, NHSN) are smoothed with an
+arithmetic mean; WW-PCR uses a log1p-shifted mean (``log1p(0) = 0`` keeps
+it finite at zero). Zero values pass through the smoother; negatives and
+NaNs are dropped before smoothing. See ``SOURCE_KERNELS`` in
+``code/smoothing.py``.
 """
 
 import sys
@@ -48,6 +50,7 @@ from data_loaders import (
 )
 from plot_config import get_state_for_site
 from smoothing import (
+    MGS_KERNEL,
     MIN_OVERLAP_WEEKS, MIN_NONZERO_WEEKS as _SMOOTHING_MIN_NONZERO,
     smooth_for_source,
     smooth_value_series as _smooth,
@@ -236,7 +239,8 @@ def compute_all_correlations():
                     norm_col = NORM_COLUMNS[norm_key]
                     if norm_col not in site_mgs.columns:
                         continue
-                    mgs_smoothed = _smooth(site_mgs, "date", norm_col)
+                    mgs_smoothed = _smooth(site_mgs, "date", norm_col,
+                                           kernel=MGS_KERNEL)
                     r, p, n_weeks = _spearman_on_smoothed(mgs_smoothed, comp_smoothed)
 
                     rows.append({

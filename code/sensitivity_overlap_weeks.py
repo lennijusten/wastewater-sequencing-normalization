@@ -5,7 +5,7 @@ overlapping MMWR weeks between WW-MGS and the comparison series for a
 cell to enter the headline analysis. This script re-computes the
 canonical per-pathogen × source × normalization summary statistics under
 several thresholds on ``n_weeks`` (the count of overlapping weeks),
-holding the new ``MIN_NONZERO_WEEKS`` (=2) floor fixed.
+holding the ``MIN_NONZERO_WEEKS`` (=2) floor fixed.
 
 Output is a wide table mirroring ``sensitivity_nonzero_weeks_wide.tsv``
 plus a per-threshold included-cell tally.
@@ -48,7 +48,7 @@ def _run_threshold(corr, k):
 
 def build_table():
     # Load all cells (not just those passing the headline include flag)
-    # and apply the new non-zero floors explicitly so the overlap sweep
+    # and apply the non-zero floors explicitly so the overlap sweep
     # is isolated to varying n_weeks alone.
     corr = load_correlations(included_only=False)
     corr = corr[corr["spearman_r"].notna()

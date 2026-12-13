@@ -30,6 +30,7 @@ from plot_config import (
     init_plotting_style,
 )
 from data_loaders import load_abundance, load_epic_clinical, PATHOGEN_CONFIG
+from smoothing import MGS_KERNEL
 from inference import (
     bootstrap_median_quantile_intervals,
     cluster_bootstrap_median_quantile_intervals,
@@ -313,8 +314,7 @@ def _plot_panel_a(ax, norm=_NORM_KEY):
 
 
 # Pathogen palette: ColorBrewer Set2 (7 colors, medium saturation) +
-# Pastel1 supplement, matching the scheme used by
-# notebook/posts/2026-03-09-ongoing-casper-analysis/code/plot_vv_family_timeseries_all.py.
+# Pastel1 supplement.
 _PANEL_A2_PATHOGEN_PALETTE = {
     "SARS-CoV-2":  "#66c2a5",  # Set2 teal
     "Influenza A": "#fc8d62",  # Set2 orange
@@ -537,7 +537,7 @@ def _panel_c_mgs_smoothed(path_key, site_name, norm_col, data):
     valid = sub[sub[norm_col].notna()].sort_values("date")
     if valid.empty:
         return None, None
-    sm = calculate_mmwr_smoothed_trend(valid, "date", norm_col)
+    sm = calculate_mmwr_smoothed_trend(valid, "date", norm_col, kernel=MGS_KERNEL)
     if sm.empty:
         return None, None
     display_min = None
@@ -820,7 +820,7 @@ def run():
                   fontsize=FONT_SIZE_BASE)
 
     # 2) Pathogen group bar — one segment per pathogen with a small split
-    #    between them (no longer one continuous strip)
+    #    between them
     for pcol, (_path_key, path_label) in enumerate(_PANEL_C_PATHOGENS):
         c_lo = pcol * len(_PANEL_C_NORMS)
         c_hi = c_lo + len(_PANEL_C_NORMS) - 1

@@ -141,21 +141,21 @@ def get_highlight_label(site, lab=None):
     return HIGHLIGHT_LABEL_BY_SITE.get(site, site)
 
 # =============================================================================
-# State colors (tab10 palette)
+# State colors (Okabe-Ito palette, distinguishable with colour vision deficiency)
 # =============================================================================
 
 _tab10 = plt.cm.tab10.colors
 
 STATE_COLORS = {
-    "Missouri": mcolors.rgb2hex(_tab10[3]),
-    "Massachusetts": mcolors.rgb2hex(_tab10[0]),
-    "California": mcolors.rgb2hex(_tab10[1]),
-    "Florida": mcolors.rgb2hex(_tab10[6]),
-    "Illinois": mcolors.rgb2hex(_tab10[2]),
+    "Missouri": "#D55E00",       # vermilion
+    "Massachusetts": "#0072B2",  # blue
+    "California": "#E69F00",     # orange
+    "Florida": "#F0E442",        # yellow
+    "Illinois": "#009E73",       # bluish green
     "New York": mcolors.rgb2hex(_tab10[8]),
-    "Iowa": mcolors.rgb2hex(_tab10[5]),
-    "Idaho": mcolors.rgb2hex(_tab10[4]),
-    "Oklahoma": "#008B8B",
+    "Iowa": "#000000",           # black
+    "Idaho": "#CC79A7",          # reddish purple
+    "Oklahoma": "#56B4E9",       # sky blue
     "Hawaii": mcolors.rgb2hex(_tab10[9]),
 }
 
@@ -220,6 +220,13 @@ for state, sites in _SITES_BY_STATE.items():
     for i, site in enumerate(sites):
         amount = i * 0.7 / max(n - 1, 1)  # spread evenly up to 0.7
         _SITE_COLORS[site] = mcolors.rgb2hex(_lighten_color(base, amount))
+
+# Highlighted sites take the full state colour (swapped with the state's first
+# site), so that the highlighted lines stay distinct from one another.
+for _site in HIGHLIGHT_SITES:
+    for _sites in _SITES_BY_STATE.values():
+        if _site in _sites and _sites[0] != _site:
+            _SITE_COLORS[_site], _SITE_COLORS[_sites[0]] = _SITE_COLORS[_sites[0]], _SITE_COLORS[_site]
 
 
 def get_site_color(site_name):
@@ -303,9 +310,8 @@ def format_date_axis(ax, date_range_days=None, interval_months=None,
 # =============================================================================
 # MMWR smoothing — re-export for back-compat
 # =============================================================================
-# The analytical kernel now lives in `code/smoothing.py`. Scripts that
-# previously did `from plot_config import calculate_mmwr_smoothed_trend`
-# continue to work; new code should import directly from `smoothing`.
+# The analytical kernel lives in `code/smoothing.py`; it is re-exported
+# here so `from plot_config import calculate_mmwr_smoothed_trend` works.
 from smoothing import calculate_mmwr_smoothed_trend  # noqa: F401, E402
 
 

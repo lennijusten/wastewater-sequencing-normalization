@@ -23,6 +23,7 @@ from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).parent))
 from plot_config import *
+from smoothing import MGS_KERNEL
 from data_loaders import (
     load_kraken_summary, load_sample_metadata, load_virus_host_summary,
 )
@@ -95,8 +96,8 @@ def _prepare_data():
 
 
 def _get_site_lab_pairs(df):
-    """Return [(site, None, site)] — kept as a 3-tuple for downstream
-    compatibility with older callers that unpacked the lab field."""
+    """Return [(site, None, site)]: one 3-tuple per site; the lab field is
+    always None."""
     sites = get_sorted_sites(df["site_name"].unique())
     return [(s, None, s) for s in sites]
 
@@ -408,7 +409,8 @@ def _plot_panel_timeseries(gs, fig, df, col, label, log_scale,
             continue
         sdf = df[df["site_name"] == site].sort_values("date")
         if len(sdf) >= 2:
-            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", col)
+            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", col,
+                                                     kernel=MGS_KERNEL)
             sdf_disp = _display_clip(sdf, site)
             if not smoothed.empty and not sdf_disp.empty:
                 disp_min = pd.to_datetime(sdf_disp["date"].min())
@@ -431,7 +433,8 @@ def _plot_panel_timeseries(gs, fig, df, col, label, log_scale,
                    color=c, s=SCATTER_SIZE_SMALL * 4, alpha=0.3,
                    zorder=2, edgecolors="none")
         if len(sdf) >= 2:
-            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", col)
+            smoothed = calculate_mmwr_smoothed_trend(sdf, "date", col,
+                                                     kernel=MGS_KERNEL)
             if not smoothed.empty and not sdf_disp.empty:
                 disp_min = pd.to_datetime(sdf_disp["date"].min())
                 sm = smoothed[pd.to_datetime(smoothed["date"]) >= disp_min]

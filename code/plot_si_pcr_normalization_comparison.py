@@ -28,6 +28,7 @@ from data_loaders import (
 )
 from plot_config import get_state_for_site
 from smoothing import (
+    MGS_KERNEL,
     smooth_value_series as _smooth,
     smooth_for_source,
     spearman_on_smoothed,
@@ -61,9 +62,9 @@ WWSCAN_PATHOGENS = [
 NWSS_PATHOGENS = ["SARS-CoV-2", "Influenza A", "RSV"]
 
 PCR_COLORS = {
-    "Raw": "#4575B4",           # steel blue
-    "PMMoV-norm": "#D73027",    # warm red
-    "Flow-pop-norm": "#66A61E", # olive green
+    "Raw": "#0072B2",           # blue (Okabe-Ito)
+    "PMMoV-norm": "#E69F00",    # orange
+    "Flow-pop-norm": "#009E73", # bluish green
 }
 
 # Drop pathogen × pcr_type cells with fewer than this many sites — a single
@@ -84,8 +85,7 @@ NHSN_PCR_TO_CLINICAL_LABEL = {
     "Influenza A": "Influenza (combined)",
     "Influenza B": "Influenza (combined)",
 }
-# Backwards-compatible alias for callers that previously imported the
-# single global mapping.
+# Alias for callers that import a single global mapping.
 PCR_TO_CLINICAL_LABEL = EPIC_PCR_TO_CLINICAL_LABEL
 
 CLINICAL_ROWS = [
@@ -114,7 +114,7 @@ def _compute_correlations(abundance, pcr_data, pathogens, pcr_value_cols, mgs_co
             if site_mgs.empty or site_pcr.empty:
                 continue
 
-            mgs_sm = _smooth(site_mgs, "date", mgs_col)
+            mgs_sm = _smooth(site_mgs, "date", mgs_col, kernel=MGS_KERNEL)
 
             for pcr_type, pcr_col in pcr_value_cols:
                 if pcr_col not in site_pcr.columns:
@@ -302,7 +302,8 @@ def _precompute_smoothed(abundance, pcr_data, pathogens, pcr_value_cols, mgs_col
             if not site_mgs.empty:
                 for mgs_col in mgs_cols:
                     if mgs_col in site_mgs.columns:
-                        mgs_cache[(site, pathogen, mgs_col)] = _smooth(site_mgs, "date", mgs_col)
+                        mgs_cache[(site, pathogen, mgs_col)] = _smooth(
+                            site_mgs, "date", mgs_col, kernel=MGS_KERNEL)
 
             # Cache PCR smoothed for each pcr col
             if not site_pcr.empty:

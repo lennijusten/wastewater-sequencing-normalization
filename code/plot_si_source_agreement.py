@@ -25,6 +25,7 @@ from data_loaders import (
     load_epic_clinical, load_nhsn_clinical,
 )
 from smoothing import (
+    MGS_KERNEL,
     smooth_value_series as _smooth,
     smooth_for_source,
     passes_inclusion_floors,
@@ -95,10 +96,9 @@ def _spearman_on_smoothed(s1, s2):
 def _get_site_smoothed(site, pathogen, abundance, nwss, wwscan, epic, nhsn,
                         main_pcr_pairs=None):
     """Smooth every signal available at (site, pathogen). Clinical
-    sources (Epic, NHSN) use the arithmetic-mean kernel because
-    encounter counts are Poisson-distributed; WW-MGS and WW-PCR use
-    the default log1p kernel because relative-abundance and
-    concentration series carry multiplicative noise."""
+    sources (Epic, NHSN) and WW-MGS use the arithmetic-mean kernel;
+    WW-PCR uses the default log1p kernel (see
+    ``smoothing.SOURCE_KERNELS``)."""
     state = get_state_for_site(site)
     result = {}
 
@@ -106,7 +106,7 @@ def _get_site_smoothed(site, pathogen, abundance, nwss, wwscan, epic, nhsn,
     if not mgs.empty:
         for label, col in MGS_COL_MAP.items():
             if col in mgs.columns:
-                result[label] = _smooth(mgs, "date", col)
+                result[label] = _smooth(mgs, "date", col, kernel=MGS_KERNEL)
 
     # Only include WW-PCR data for (site, pathogen) pairs in the main
     # WW-MGS analysis so the figure matches the 5 WW-SCAN + 11 NWSS site

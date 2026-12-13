@@ -37,6 +37,7 @@ from plot_config import (
     FONT_SIZE_BASE, FONT_SIZE_LARGE,
 )
 from data_loaders import load_kraken_summary, _DATA_DIR
+from smoothing import MGS_KERNEL
 
 init_plotting_style()
 
@@ -178,7 +179,8 @@ def _plot_marker(ax, data, short, title_full, highlight_entries, value_col,
 
     for _site, data_g in gray_items:
         if len(data_g) >= 2:
-            sm = calculate_mmwr_smoothed_trend(data_g, "date", "value")
+            sm = calculate_mmwr_smoothed_trend(data_g, "date", "value",
+                                               kernel=MGS_KERNEL)
             if not sm.empty:
                 ax.plot(sm["date"], sm["smoothed_values"],
                         color="#CCCCCC", linewidth=LINE_WIDTH, alpha=0.6,
@@ -188,7 +190,8 @@ def _plot_marker(ax, data, short, title_full, highlight_entries, value_col,
     hl_smoothed = {}
     for site, data_h, _legend_label in highlight_items:
         if len(data_h) >= 2:
-            sm = calculate_mmwr_smoothed_trend(data_h, "date", "value")
+            sm = calculate_mmwr_smoothed_trend(data_h, "date", "value",
+                                               kernel=MGS_KERNEL)
             hl_smoothed[site] = sm if not sm.empty else None
         else:
             hl_smoothed[site] = None

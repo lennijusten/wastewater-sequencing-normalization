@@ -19,10 +19,17 @@ import matplotlib.gridspec as gridspec
 import matplotlib.ticker as mticker
 from matplotlib.ticker import MaxNLocator
 from matplotlib.lines import Line2D
+import matplotlib._mathtext as _mathtext  # noqa: E402
+_mathtext.SHRINK_FACTOR = 0.8   # sub/superscripts at 80% of the base size (matplotlib default 70%)
+# At the 7.2 in print width (this figure is drawn 16 in wide, scale 0.45): titles about 9 pt and
+# panel letters about 12 pt, matching Figures 3 and 4.
+FONT_SIZE_TITLE = 20
+FONT_SIZE_LETTER = 26
 from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).parent))
 from plot_config import *
+from smoothing import MGS_KERNEL
 from data_loaders import load_abundance, load_kraken_summary, load_sample_metadata, load_epic_clinical
 
 init_plotting_style()
@@ -100,7 +107,7 @@ def _plot_toy_panels(axes, toy):
     ax_a.scatter(st, sa, color="black", s=18, zorder=5); ax_a.scatter(st, sb, color="black", s=18, zorder=5)
     ax_a.spines["top"].set_visible(False); ax_a.spines["right"].set_visible(False)
     ax_a.tick_params(labelsize=FONT_SIZE_BASE)
-    ax_a.text(-0.15, 1.08, "a", transform=ax_a.transAxes, fontsize=FONT_SIZE_LARGE + 2, fontweight="bold", va="top")
+    ax_a.text(-0.15, 1.08, "a", transform=ax_a.transAxes, fontsize=FONT_SIZE_LETTER, fontweight="bold", va="top")
 
     ax_a_bar.bar(bx - bw/2, sa, width=bw, color=COLOR_TAXON_A)
     ax_a_bar.bar(bx + bw/2, sb, width=bw, color=COLOR_TAXON_B)
@@ -121,7 +128,7 @@ def _plot_toy_panels(axes, toy):
     ax_b.scatter(st, sra, color="black", s=18, zorder=5); ax_b.scatter(st, srb, color="black", s=18, zorder=5)
     ax_b.spines["top"].set_visible(False); ax_b.spines["right"].set_visible(False)
     ax_b.tick_params(labelsize=FONT_SIZE_BASE)
-    ax_b.text(-0.15, 1.08, "b", transform=ax_b.transAxes, fontsize=FONT_SIZE_LARGE + 2, fontweight="bold", va="top")
+    ax_b.text(-0.15, 1.08, "b", transform=ax_b.transAxes, fontsize=FONT_SIZE_LETTER, fontweight="bold", va="top")
 
     ax_b_bar.bar(bx, sra, width=0.7, color=COLOR_TAXON_A)
     ax_b_bar.bar(bx, srb, width=0.7, bottom=sra, color=COLOR_TAXON_B)
@@ -193,14 +200,15 @@ def _plot_rrna_pmmov(ax, prep):
     disp = sk[sk["date"] >= d_min]
     if not disp.empty:
         ax.scatter(disp["date"], disp["rrna_fraction"], color=COLOR_RRNA, s=20, alpha=0.4, edgecolors="none", zorder=3)
-        sm = calculate_mmwr_smoothed_trend(sk, "date", "rrna_fraction")
+        sm = calculate_mmwr_smoothed_trend(sk, "date", "rrna_fraction", kernel=MGS_KERNEL)
         if not sm.empty:
             s = sm[pd.to_datetime(sm["date"]) >= pd.Timestamp(d_min)]
             if not s.empty:
                 ax.plot(pd.to_datetime(s["date"]), s["smoothed_values"], color=COLOR_RRNA, linewidth=LINE_WIDTH*1.5, alpha=LINE_ALPHA, zorder=4)
 
         ax2.scatter(disp["date"], disp["pmmov_fraction"], color=COLOR_PMMOV_REAL, s=20, alpha=0.3, edgecolors="none", zorder=3, marker="s")
-        sm2 = calculate_mmwr_smoothed_trend(sk[sk["pmmov_fraction"].notna()], "date", "pmmov_fraction")
+        sm2 = calculate_mmwr_smoothed_trend(sk[sk["pmmov_fraction"].notna()], "date", "pmmov_fraction",
+                                             kernel=MGS_KERNEL)
         if not sm2.empty:
             s = sm2[pd.to_datetime(sm2["date"]) >= pd.Timestamp(d_min)]
             if not s.empty:
@@ -217,7 +225,7 @@ def _plot_rrna_pmmov(ax, prep):
     ax2.yaxis.set_major_locator(MaxNLocator(4, prune="both"))
     ax2.ticklabel_format(axis="y", style="scientific", scilimits=(-2,2), useMathText=True)
     format_date_axis(ax, date_range_days=(d_max - d_min).days)
-    ax.text(-0.15, 1.08, "c", transform=ax.transAxes, fontsize=FONT_SIZE_LARGE + 2, fontweight="bold", va="top")
+    ax.text(-0.15, 1.08, "c", transform=ax.transAxes, fontsize=FONT_SIZE_LETTER, fontweight="bold", va="top")
     return ax.get_ylim()
 
 
@@ -246,7 +254,7 @@ def _plot_scatter(ax, prep, rrna_xlim=None):
     ax.tick_params(labelsize=FONT_SIZE_BASE + 1)
     ax.yaxis.set_major_locator(MaxNLocator(4, prune="both"))
     ax.ticklabel_format(axis="y", style="scientific", scilimits=(-2,2), useMathText=True)
-    ax.text(-0.15, 1.08, "d", transform=ax.transAxes, fontsize=FONT_SIZE_LARGE + 2, fontweight="bold", va="top")
+    ax.text(-0.19, 1.08, "d", transform=ax.transAxes, fontsize=FONT_SIZE_LETTER, fontweight="bold", va="top")
 
 
 def _plot_mgs_vs_clinical(ax, prep, mgs_col, y_label, title, letter, title_pad=6, show_x=True):
@@ -259,7 +267,7 @@ def _plot_mgs_vs_clinical(ax, prep, mgs_col, y_label, title, letter, title_pad=6
     mgs_sm = None
     valid = site_mgs[site_mgs[mgs_col].notna()]
     if not valid.empty:
-        mgs_sm = calculate_mmwr_smoothed_trend(valid, "date", mgs_col)
+        mgs_sm = calculate_mmwr_smoothed_trend(valid, "date", mgs_col, kernel=MGS_KERNEL)
         if not mgs_sm.empty:
             disp = mgs_sm[(pd.to_datetime(mgs_sm["date"]) >= pd.Timestamp(d_min)) &
                           (pd.to_datetime(mgs_sm["date"]) <= pd.Timestamp(d_max))]
@@ -312,7 +320,7 @@ def _plot_mgs_vs_clinical(ax, prep, mgs_col, y_label, title, letter, title_pad=6
     ax2.tick_params(labelsize=FONT_SIZE_BASE + 1, colors="black")
     if show_x: format_date_axis(ax, date_range_days=(d_max - d_min).days)
     else: ax.set_xticklabels([])
-    ax.text(-0.15, 1.08, letter, transform=ax.transAxes, fontsize=FONT_SIZE_LARGE + 2, fontweight="bold", va="top")
+    ax.text(-0.15, 1.08, letter, transform=ax.transAxes, fontsize=FONT_SIZE_LETTER, fontweight="bold", va="top")
 
 
 def plot_normalization_motivation(save_path=None):
@@ -335,11 +343,11 @@ def plot_normalization_motivation(save_path=None):
     _plot_scatter(fig.add_subplot(gs_mid[1,0]), prep, rrna_xlim=rrna_ylim)
 
     ax_e = fig.add_subplot(gs_right[0,0])
-    _plot_mgs_vs_clinical(ax_e, prep, "ra_total", "$A_{total}$",
-                          "SARS-CoV-2 $A_{total}$", "e", title_pad=10, show_x=False)
+    _plot_mgs_vs_clinical(ax_e, prep, "ra_total", "$\\mathregular{A_{total}}$",
+                          "SARS-CoV-2 $\\mathregular{A_{total}}$", "e", title_pad=10, show_x=False)
     ax_f = fig.add_subplot(gs_right[1,0])
     _plot_mgs_vs_clinical(ax_f, prep, "ra_pmmov",
-                          "$A_{PMMoV}$", "SARS-CoV-2 $A_{PMMoV}$", "f")
+                          "$\\mathregular{A_{PMMoV}}$", "SARS-CoV-2 $\\mathregular{A_{PMMoV}}$", "f")
 
     legend_elements = [
         Line2D([0], [0], color=prep["site_color"], linewidth=LINE_WIDTH, label="Boston DITPN WW-MGS"),
@@ -357,17 +365,17 @@ def plot_normalization_motivation(save_path=None):
     # Add aligned titles via fig.text
     # Top row titles (panels a, c, e)
     top_y = 0.93
-    fig.text(0.18, top_y, "Absolute abundance", fontsize=FONT_SIZE_LARGE,
+    fig.text(0.18, top_y, "Absolute abundance", fontsize=FONT_SIZE_TITLE,
              ha="center", va="bottom")
-    fig.text(0.48, top_y, "rRNA and PMMoV fraction", fontsize=FONT_SIZE_LARGE,
+    fig.text(0.48, top_y, "rRNA and PMMoV fraction", fontsize=FONT_SIZE_TITLE,
              ha="center", va="bottom")
-    fig.text(0.82, top_y, "SARS-CoV-2 $A_{total}$", fontsize=FONT_SIZE_LARGE,
+    fig.text(0.82, top_y, "SARS-CoV-2 $\\mathregular{A_{total}}$", fontsize=FONT_SIZE_TITLE,
              ha="center", va="bottom")
     # Bottom row titles
     bot_y = 0.44
-    fig.text(0.18, bot_y, "Relative abundance", fontsize=FONT_SIZE_LARGE,
+    fig.text(0.18, bot_y, "Relative abundance", fontsize=FONT_SIZE_TITLE,
              ha="center", va="bottom")
-    fig.text(0.82, bot_y, "SARS-CoV-2 $A_{PMMoV}$", fontsize=FONT_SIZE_LARGE,
+    fig.text(0.82, bot_y, "SARS-CoV-2 $\\mathregular{A_{PMMoV}}$", fontsize=FONT_SIZE_TITLE,
              ha="center", va="bottom")
 
     if save_path:
@@ -389,7 +397,7 @@ def _panel_correlations(prep):
         valid = site_mgs[site_mgs[mgs_col].notna()]
         if valid.empty:
             return np.nan, np.nan, 0
-        mgs_sm = calculate_mmwr_smoothed_trend(valid, "date", mgs_col)
+        mgs_sm = calculate_mmwr_smoothed_trend(valid, "date", mgs_col, kernel=MGS_KERNEL)
         if mgs_sm.empty or clin_sm is None:
             return np.nan, np.nan, 0
         merged = pd.merge(
@@ -465,7 +473,7 @@ def print_stats():
 
 def run():
     fig = plot_normalization_motivation(
-        save_path=str(FIGURES_DIR / "normalization_motivation.png"))
+        save_path=str(FIGURES_DIR / "normalization_motivation_original.png"))  # Figure 1 is rendered by revisions/ncomms-2026-11/scripts/r2r_fig1_v2.py --final
     print_stats()
     return {"normalization_motivation": fig}
 

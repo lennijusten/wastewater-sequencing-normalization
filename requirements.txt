@@ -10,5 +10,6 @@ scipy>=1.11
 statsmodels>=0.14
 matplotlib>=3.7
 requests>=2.28
+epiweeks>=2.1
 ipython>=8.0
 jupyter>=1.0
