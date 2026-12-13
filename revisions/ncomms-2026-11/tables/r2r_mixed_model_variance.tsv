@@ -1,0 +1,38 @@
+model	term	variance	share	share_low	share_high	estimate	se	p
+no covariate	Pathogen × comparison source	0.01606379924800868	0.34994300305946696	0.1630908554431304	0.5116222946890345			
+no covariate	State	0.005437749938524836	0.11845905903049075	0.003411817522316106	0.2777071543956166			
+no covariate	Site within state	1.1480503277054306e-12	2.5009785863107453e-11	2.004711977419357e-11	0.05384358703865082			
+no covariate	Site × pathogen	0.013889747360902751	0.3025822116031581	0.18559169032995676	0.44242570360625433			
+no covariate	Residual	0.010512748131740109	0.22901572628187433	0.15483363375128845	0.34343662173351086			
+series length	Pathogen × comparison source	0.01570486035668247	0.346270564476166					
+series length	State	0.005217996636908484	0.11504964704307102					
+series length	Site within state	1.108944413568733e-12	2.4450698658759165e-11					
+series length	Site × pathogen	0.0137919358435139	0.3040932107187143					
+series length	Residual	0.010639510899502389	0.23458657773759797					
+series length	Series length (ΔR per ten weeks)					0.0032147463820674364	0.006563275734528237	0.6242696159451566
+compositional variation	Pathogen × comparison source	0.016548968065676413	0.3821192992740591					
+compositional variation	State	0.002722810024483841	0.0628702801578355					
+compositional variation	Site within state	1.0521663623519311e-12	2.429475188459265e-11					
+compositional variation	Site × pathogen	0.013799812341124932	0.31864069112811105					
+compositional variation	Residual	0.01023679021505664	0.23636972941569961					
+compositional variation	Compositional variation (ΔR per 0.1 log10 units)					0.03747336314455662	0.013177030543348489	0.004457346081650205
+compositional variation and series length	Pathogen × comparison source	0.01800905120602112	0.40396717681507754					
+compositional variation and series length	State	0.0024025892696130286	0.053893300273768804					
+compositional variation and series length	Site within state	1.4295009792807438e-11	3.2065624571124533e-10					
+compositional variation and series length	Site × pathogen	0.014209813347563889	0.3187451751575557					
+compositional variation and series length	Residual	0.009959027547174124	0.2233943474329416					
+compositional variation and series length	Compositional variation (ΔR per 0.1 log10 units)					0.048008739443796564	0.01770133685841987	0.006684766644100123
+compositional variation and series length	Series length (ΔR per ten weeks)					-0.008375070695562113	0.007948667616684243	0.2920456626111618
+compositional variation within and between states	Pathogen × comparison source	0.01664460559448182	0.3803368362146996					
+compositional variation within and between states	State	0.003104960654111701	0.07094976838306594					
+compositional variation within and between states	Site within state	1.0329969452935222e-12	2.3604451770406682e-11					
+compositional variation within and between states	Site × pathogen	0.013737224342474664	0.3139018473661243					
+compositional variation within and between states	Residual	0.01027601124465271	0.2348115480125057					
+compositional variation within and between states	Compositional variation within state (ΔR per 0.1 log10 units)					0.03395116848716271	0.014749141024176028	0.021340350375017827
+compositional variation within and between states	Compositional variation between states (ΔR per 0.1 log10 units)					0.045233361379839215	0.02193756051564623	0.039215932104822535
+no covariate	Likelihood ratio for the site × pathogen intercept					62.3079774453322		
+Fisher z scale	Compositional variation (per 0.1 log10 units)					0.05589044502351516	0.02257968367079881	0.013314156919560114
+rank within pathogen × comparison source	Compositional variation (per 0.1 log10 units)					0.06203061260634759	0.018997615280748992	0.0010939495866277892
+compositional variation	Residual SD by pathogen × comparison source, minimum					0.018770667803038252		
+compositional variation	Residual SD by pathogen × comparison source, maximum					0.19094834334023783		
+series length	Share of between-site variance in series length explained by state		0.5075781705491823					
